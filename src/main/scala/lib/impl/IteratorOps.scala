@@ -43,7 +43,7 @@ object IteratorOps:
 
     def last[B](f: A => B): B = f(last())
 
-    def nth(n: Int): A = self.drop(n).next
+    def nth(n: Int): A = self.drop(n).next()
 
     def nth[B](n: Int, f: A => B): B = f(nth(n))
 

@@ -1,6 +1,6 @@
 ThisBuild / version := "0.1.0-SNAPSHOT"
 
-ThisBuild / scalaVersion := "3.7.3"
+ThisBuild / scalaVersion := "3.10.1"
 
 Global / excludeLintKeys += idePackagePrefix
 
@@ -13,8 +13,8 @@ lazy val root = (project in file("."))
     name             := "aoc",
     idePackagePrefix := Some("org.merlin.aoc"),
     libraryDependencies ++= Seq(
-      "org.scala-lang.modules" %% "scala-parallel-collections" % "1.2.0",
-      "org.scalatest"          %% "scalatest"                  % "3.2.19" % "test",
+      "org.scala-lang.modules" %% "scala-parallel-collections" % "1.3.0",
+      "org.scalatest"          %% "scalatest"                  % "3.2.20" % "test",
       "com.github.vagmcs"      %% "optimus"                    % "3.4.5",
       "com.github.vagmcs"      %% "optimus-solver-oj"          % "3.4.5",
       "com.github.vagmcs"      %% "optimus-solver-lp"          % "3.4.5"

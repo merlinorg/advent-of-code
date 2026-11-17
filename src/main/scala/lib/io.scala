@@ -19,7 +19,7 @@ object io:
 
 private case class SourceFile(file: String):
   def path: String =
-    """year\d{4}/day\d{2}""".r // .../src/main/scala/year20xx/dayxx.scala
+    """[a-z]+\d{4}/[a-z]+\d{2}""".r // .../src/main/scala/year20xx/dayxx.scala
       .findFirstIn(file)
       .getOrElse(throw Error(s"Path $file does not match regex"))
 

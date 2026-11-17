@@ -21,7 +21,7 @@ object GridOps:
         x <- 0 until width
       yield vector(y)(x)
 
-    def gridIndices: Seq[(Int, Int)] =
+    def gridIndices(): Seq[(Int, Int)] =
       for
         y <- 0 until height
         x <- 0 until width

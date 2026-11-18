@@ -83,6 +83,9 @@ object collection:
     def mapTo[B](f: A => B): Map[A, B] =
       F.foldLeft(self, Map.empty[A, B])((acc, a) => acc + (a -> f(a)))
 
+    def mapToC[B](b: B): Map[A, B] =
+      F.foldLeft(self, Map.empty[A, B])((acc, a) => acc + (a -> b))
+
     def collectToMap[B, C](pf: PartialFunction[A, (B, C)]): Map[B, C] =
       F.foldLeft(self, Map.empty[B, C])((acc, a) => pf.lift(a).fold(acc)(acc + _))
 

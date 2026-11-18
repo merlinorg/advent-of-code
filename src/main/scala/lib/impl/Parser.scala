@@ -5,7 +5,7 @@ import scala.collection.immutable.NumericRange
 import lib.{Dir, Vec2}
 
 object Parser:
-  val NumRE = "-?\\d+".r
+  val NumRE = "[-+]?\\d+".r
   val WordRE = "\\w+".r
 
   object C:

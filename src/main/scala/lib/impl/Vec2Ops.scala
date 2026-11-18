@@ -81,3 +81,4 @@ object Vec2Ops:
   object Vec2:
     def unapply(s: String): Option[Vec2] = PartialFunction.condOpt(s):
       case s"${I(x)},${I(y)}" => (x, y)
+      case s"${I(x)}, ${I(y)}" => (x, y)

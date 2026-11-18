@@ -2,3 +2,8 @@ target
 .bsp
 .idea
 *.log
+.metals
+.vscode
+.bloop
+metals.sbt
+*.semanticdb

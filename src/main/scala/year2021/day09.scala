@@ -34,8 +34,9 @@ def part2(input: String): Long =
         (height, loc),
         (height, loc) =>
           loc.neighbours.flatMap: neighbour =>
-            board.get(neighbour).filter(h => h != '9' && h > height).strengthR(neighbour)
+            board.get(neighbour).filter(h => h != '9' && h > height).strengthR(neighbour),
       ).size.toLong
     .sorted
     .takeRight(3)
     .product
+end part2

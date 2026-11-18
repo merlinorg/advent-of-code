@@ -24,3 +24,4 @@ def part1(input: String): Int =
   yield lock -> key
 
   matches.length
+end part1

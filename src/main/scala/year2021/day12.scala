@@ -24,8 +24,9 @@ def part1(input: String): Long =
         .filter: dst =>
           dst.head.isUpper || !visited(dst)
         .map: dst =>
-          dst -> (visited + dst)
+          dst -> (visited + dst),
   )
+end part1
 
 def part2(input: String): Long =
   val graph = input.parse
@@ -38,8 +39,9 @@ def part2(input: String): Long =
           dst.head.isUpper || !visited(dst) || (dst != "start" && !repeat)
         .map: dst =>
           if dst.head.isUpper || !visited(dst) then (dst, visited + dst, repeat)
-          else (dst, visited, true)
+          else (dst, visited, true),
   )
+end part2
 
 extension (self: String)
   def parse: Map[String, Vector[String]] =

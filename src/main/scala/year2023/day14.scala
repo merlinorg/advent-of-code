@@ -34,6 +34,7 @@ extension (self: Dish)
 
   private def load: Long =
     self.transpose.zipWithIndex.sumMap((row, i) => row.count(_ == 'O') * (self.length - i))
+end extension
 
 def part1(dish: Dish): Long =
   dish.rotateᛌ.tilt.load

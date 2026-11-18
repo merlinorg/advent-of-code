@@ -39,6 +39,7 @@ enum Token:
     case Eqn(Add(pre, sum, post)) => Eqn((pre :+ Eqn(sum)) ++ post).rewrite
     case Eqn(v)                   => Eqn(v.map(_.rewrite))
     case o                        => o
+end Token
 
 object Add:
   def unapply(v: Vector[Token]): Option[(Vector[Token], Vector[Token], Vector[Token])] =
@@ -50,7 +51,7 @@ extension (self: String)
     "[(+*)]|\\d+".r
       .findAllIn(self)
       .foldCollect(List(Token.Eqn(Vector.empty))):
-        case (stack, "(")                     => Token.Eqn(Vector.empty) :: stack
+        case (stack, "(")                       => Token.Eqn(Vector.empty) :: stack
         case (eqn :: Token.Eqn(v) :: tail, ")") => Token.Eqn(v :+ eqn) :: tail
         case (Token.Eqn(v) :: tail, I(i))       => Token.Eqn(v :+ Token.Num(i)) :: tail
         case (Token.Eqn(v) :: tail, op)         => Token.Eqn(v :+ Token.Op(op)) :: tail

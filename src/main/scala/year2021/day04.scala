@@ -37,9 +37,10 @@ def part2(input: String): Long =
         (
           drawn,
           incomplete,
-          complete.headOption.when(boards.size == 1).map(_.value(drawn, number))
+          complete.headOption.when(boards.size == 1).map(_.value(drawn, number)),
         )
     .findMap(_._3)
+end part2
 
 extension (self: Board)
   def isComplete(drawn: Set[Int]): Boolean =

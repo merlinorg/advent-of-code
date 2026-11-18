@@ -40,9 +40,10 @@ def geodes(blueprint: Blueprint, minutes: Int): Long =
       Vector(
         if resources >= blueprint(1) then loop(time - 1, robots.increment(1), resources - blueprint(1) + robots) else 0,
         if resources >= blueprint(0) then loop(time - 1, robots.increment(0), resources - blueprint(0) + robots) else 0,
-        loop(time - 1, robots, resources + robots)
+        loop(time - 1, robots, resources + robots),
       ).max
   loop(minutes, (1, 0, 0), (0, 0, 0))
+end geodes
 
 extension (self: Vec3)
   def increment(index: Int): Vec3 = index match

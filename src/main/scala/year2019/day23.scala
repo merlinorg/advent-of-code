@@ -39,3 +39,4 @@ def network(input: String): Iterator[(Vector[Computer], Vector[Long], Int, Long,
       val computers3             = computers2.zipWithIndex.map: (computer, index) =>
         computer.copy(input = computer.input ++ inputs1.getOrElse(index, Vector.empty))
       (computers3, inputs1.get(255).fold(nat)(_.takeRight(2)), if inputs1.nonEmpty then 0 else idle + 1, nextY, oldY)
+end network

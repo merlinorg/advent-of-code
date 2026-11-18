@@ -5,7 +5,7 @@ import scala.collection.immutable.NumericRange
 import lib.{Dir, Vec2}
 
 object Parser:
-  val NumRE = "[-+]?\\d+".r
+  val NumRE  = "[-+]?\\d+".r
   val WordRE = "\\w+".r
 
   object C:
@@ -29,3 +29,4 @@ object Parser:
   object LR:
     def unapply(string: String): Option[NumericRange[Long]] = PartialFunction.condOpt(string):
       case s"${L(a)}-${L(b)}" => a to b
+end Parser

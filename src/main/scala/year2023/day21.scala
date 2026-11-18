@@ -18,7 +18,7 @@ val actual: Vector[String] = loadv("actual.txt")
 
 final case class Problem1FSM(
   board: Board,
-  locations: Set[Loc]
+  locations: Set[Loc],
 ):
   def nextState: Problem1FSM =
     val nextLocations = for
@@ -41,7 +41,7 @@ def part1(board: Board): Long =
 final case class Problem2FSM(
   board: Board,
   index: Int,
-  locations: Set[Loc]
+  locations: Set[Loc],
 ):
   def nextState: Problem2FSM =
     val nextLocations = for
@@ -56,7 +56,7 @@ end Problem2FSM
 final case class Solution2FSM(
   steps: Long,
   size: Long,
-  solutions: Vector[Long]
+  solutions: Vector[Long],
 ):
   private val quotient = steps / size
   private val modulus  = steps % size

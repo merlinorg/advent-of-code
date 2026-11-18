@@ -65,6 +65,7 @@ object GridOps:
 
     def flipY: Vector[String] =
       vector.reverse
+  end extension
 
   extension (self: Iterable[Vec2])
     def toGrid: Vector[String] =
@@ -79,3 +80,4 @@ object GridOps:
         case (grid, ((x, y), c)) => grid.updated((x - minX, y - minY), c)
 
   val EmptyMap: Map[Any, Any] = Map.empty
+end GridOps

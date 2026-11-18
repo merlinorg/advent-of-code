@@ -56,15 +56,16 @@ def doExplode(str: String, explode: Int): String =
   val digit0 = str.slice(1 + explode, comma).toInt
   val pre    = "^(.*?)(\\d+)(\\D*)$".r.replaceAllIn(
     str.take(explode),
-    m => s"${m.group(1)}${m.group(2).toInt + digit0}${m.group(3)}"
+    m => s"${m.group(1)}${m.group(2).toInt + digit0}${m.group(3)}",
   )
   val close  = str.indexOf(']', comma)
   val digit1 = str.slice(1 + comma, close).toInt
   val post   = "^(\\D*)(\\d+)(.*)$".r.replaceAllIn(
     str.drop(1 + close),
-    m => s"${m.group(1)}${m.group(2).toInt + digit1}${m.group(3)}"
+    m => s"${m.group(1)}${m.group(2).toInt + digit1}${m.group(3)}",
   )
   s"${pre}0$post"
+end doExplode
 
 val SplitRE = "\\d\\d+".r
 

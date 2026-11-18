@@ -32,7 +32,7 @@ case class ReindeerMaze(
   maze: Vector[String],
   end: Loc,
   visited: Set[(Loc, Dir)],
-  queue: TreeMap[Long, Vector[Reindeer]]
+  queue: TreeMap[Long, Vector[Reindeer]],
 ):
   private def headValues = queue.head(1)
 
@@ -46,7 +46,7 @@ case class ReindeerMaze(
           .foldLeft(acc.queue): (queue, reindeer) =>
             queue.updatedWith(reindeer.cost):
               case Some(reindeers) => Some(reindeers :+ reindeer)
-              case None            => Some(Vector(reindeer))
+              case None            => Some(Vector(reindeer)),
       )
 
   def solution1: Option[Long] =
@@ -55,6 +55,7 @@ case class ReindeerMaze(
   def solution2: Option[Long] =
     Option.when(headValues.exists(_.pos == end)):
       headValues.filter(_.pos == end).flatMap(_.path).distinct.size
+end ReindeerMaze
 
 object ReindeerMaze:
   def apply(lines: Vector[String]): ReindeerMaze =

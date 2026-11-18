@@ -42,3 +42,4 @@ class benchmark:
 
   @Benchmark
   def year2024_day23_2(): Unit = day23.part2(day23.actual)
+end benchmark

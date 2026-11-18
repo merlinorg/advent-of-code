@@ -26,7 +26,7 @@ private val Digits = List(
   "six",
   "seven",
   "eight",
-  "nine"
+  "nine",
 )
 
 private val DigRe = ("[0-9]" :: Digits).mkString("|").r
@@ -53,3 +53,4 @@ def part2(lines: Vector[String]): Long =
   yield s"$firstDigit$lastDigit".toInt
 
   calibrations.sum
+end part2

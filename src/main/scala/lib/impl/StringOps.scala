@@ -29,10 +29,12 @@ object StringOps:
     def parseBinary: Int = Integer.parseInt(self, 2)
 
     def startsWith(c: Char): Boolean = self.nonEmpty && self.head == c
-    
+
     def get(index: Int): Option[Char] =
       Option.when(index >=< self.length)(self(index))
 
     def dropPrefix(p: String): Option[String] = Option.when(self.startsWith(p))(self.drop(p.length))
 
     def rotateLeft(n: Int): String = self.drop(n) + self.take(n)
+  end extension
+end StringOps

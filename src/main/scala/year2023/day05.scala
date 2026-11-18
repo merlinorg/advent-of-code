@@ -26,7 +26,7 @@ end Mapping
 
 @tailrec private def parseMappings(
   input: List[String],
-  mappings: List[Mapping] = Nil
+  mappings: List[Mapping] = Nil,
 ): (List[Mapping], List[String]) = input match
   case s"$dst $src $len" :: rest =>
     val mapping = Mapping(dst.toLong, src.toLong, len.toLong)
@@ -39,7 +39,7 @@ end Mapping
 
 @tailrec private def parseAllMappings(
   input: List[String],
-  list: List[List[Mapping]] = Nil
+  list: List[List[Mapping]] = Nil,
 ): List[List[Mapping]] = input match
   case s"$from-to-$to map:" :: rest =>
     val (mappings, remainder) = parseMappings(rest)
@@ -63,6 +63,7 @@ private def combine(as: List[Mapping], bs: List[Mapping]): List[Mapping] =
       split(range, point - range.src)
   aSplit.map(a => a.copy(dst = transform(a.dst, bs))) ++
     bSplit.filterNot(b => as.exists(_.mapsTo(b.src)))
+end combine
 
 private def split(range: Mapping, n: Long): List[Mapping] =
   if n > 0 && n < range.len then range.take(n) :: range.drop(n) :: Nil

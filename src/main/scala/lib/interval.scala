@@ -24,7 +24,9 @@ object interval:
     def contains(a: Long): Boolean = a >= self._1 && a <= self._2
 
     def range: Long = self._2 - self._1 + 1
+  end extension
 
   object Interval:
     def unapply(string: String): Option[(Long, Long)] = PartialFunction.condOpt(string):
       case s"${L(a)}-${L(b)}" => a -> b
+end interval

@@ -23,3 +23,4 @@ package object lib:
   export Vec2Ops.{*, given}
   export Vec3Ops.{*, given}
   export collection.{*, given}
+end lib

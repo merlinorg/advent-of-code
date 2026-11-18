@@ -37,5 +37,5 @@ private def parse(lines: Vector[String]): (Rules, Vector[Update]) =
     .span(_.nonEmpty)
     .bimap(
       _.map({ case s"$a|$b" => (a.toLong, b.toLong) }),
-      _.tail.map(_.longs)
+      _.tail.map(_.longs),
     )

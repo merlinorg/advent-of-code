@@ -23,6 +23,7 @@ extension (self: Board)
   def split: (Board, Board) =
     val index = self.indexWhere(_.isEmpty)
     self.slice(0, index) -> self.slice(1 + index, self.length)
+end extension
 
 // the cardinal directions
 
@@ -37,6 +38,7 @@ enum Dir(val dx: Long, val dy: Long):
   case E extends Dir(1, 0)
   case S extends Dir(0, 1)
   case W extends Dir(-1, 0)
+end Dir
 
 object Dir:
   val byName: Map[String, Dir] = Map("R" -> Dir.E, "D" -> Dir.S, "L" -> Dir.W, "U" -> Dir.N).withDefault(valueOf)
@@ -56,6 +58,7 @@ final case class Loc(x: Long, y: Long):
   def adjacents: Vector[Loc] = Dir.values.map(this + _).toVector
 
   def manhattan(l: Loc): Long = (l.x - x).abs + (l.y - y).abs
+end Loc
 
 given Ordering[Loc] = Ordering.by(Tuple.fromProductTyped)
 

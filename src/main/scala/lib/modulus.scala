@@ -29,9 +29,11 @@ object modulus:
           val nextTotal = if n % 2 == 1 then (total * e + t).mod(M) else total
           loop((t * (e + 1)).mod(M), (e * e).mod(M), n / 2, nextTotal)
       loop(BigMod.one, b, n, BigMod.zero)
+  end extension
 
   object BigMod:
     val zero: BigMod                       = BigInt(0)
     val one: BigMod                        = BigInt(1)
     def apply(l: Long): BigMod             = BigInt(l)
     def unapply(s: String): Option[BigMod] = BigInt.unapply(s)
+end modulus

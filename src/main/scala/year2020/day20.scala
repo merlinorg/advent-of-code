@@ -46,10 +46,11 @@ def part2(input: String): Long =
   val combined     = for
     y   <- minY to maxY
     row <- 1 until tile0.height - 1
-  yield for
-    x   <- minX to maxX
-    col <- 1 until tile0.width - 1
-  yield solution(x -> y)(row)(col)
+  yield
+    for
+      x   <- minX to maxX
+      col <- 1 until tile0.width - 1
+    yield solution(x -> y)(row)(col)
   val picture      = combined.map(_.mkString).toVector
 
   val monsterHashes = Monster.variants.toSet
@@ -65,6 +66,7 @@ def part2(input: String): Long =
     .flatten
 
   picture.gridChars.countA('#') - monsterHashes.size
+end part2
 
 val Monster = """                  #.
                 |#    ##    ##    ###
@@ -87,6 +89,7 @@ extension (self: Vector[String])
     (0 until self.width).forall(x => self(0)(x) == other(self.height - 1)(x))
   def isAbove(other: Vector[String]): Boolean      =
     (0 until self.width).forall(x => self(self.height - 1)(x) == other(0)(x))
+end extension
 
 extension (self: String)
   def parse: Vector[(Long, Vector[Vector[String]])] =

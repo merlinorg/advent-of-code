@@ -27,3 +27,4 @@ object mp:
   extension (self: MPModel) def subjectTo(constraints: Iterable[Constraint]): Unit = constraints.foreach(self.add)
 
   extension (self: Iterable[Expression]) def sumExpr: Expression = self.reduce(_ + _)
+end mp

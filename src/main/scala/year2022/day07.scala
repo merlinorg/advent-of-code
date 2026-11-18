@@ -47,3 +47,4 @@ extension (string: String)
         pwd -> fs.updatedWith(pwd)(_.map(_ + (name -> size)))
       case (fs, _)                          => fs
     fs
+end extension

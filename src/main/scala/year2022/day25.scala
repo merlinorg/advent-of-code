@@ -24,6 +24,7 @@ extension (self: Long)
           case (div, mod) => Some((('0' + mod).toChar, div))
       .mkString
       .reverse
+end extension
 
 extension (self: String)
   def desnafu: Long =

@@ -12,5 +12,5 @@ object OptionOps:
     def when(z: => Boolean): Option[A]        = self.filter(_ => z)
     def -(a: => A): Option[A]                 = self.filter(_ != a)
 
-  extension[A](self: A)
-    def some: Option[A] = Some(self)
+  extension [A](self: A) def some: Option[A] = Some(self)
+end OptionOps

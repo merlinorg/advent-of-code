@@ -69,12 +69,12 @@ extension [A, B](self: Map[A, Set[B]])
 
 final case class Machine(
   modules: Map[ModuleName, Module],
-  sources: Map[ModuleName, Set[ModuleName]]
+  sources: Map[ModuleName, Set[ModuleName]],
 ):
   inline def +(module: Module): Machine =
     copy(
       modules = modules.updated(module.name, module),
-      sources = module.destinations.foldLeft(sources)(_.add(_, module.name))
+      sources = module.destinations.foldLeft(sources)(_.add(_, module.name)),
     )
 
 object Machine:
@@ -89,6 +89,7 @@ object Machine:
       case s"&$name -> $targets" => Conjunction(name, targets.split(", ").toVector, Set.empty)
       case s"$name -> $targets"  => PassThrough(name, targets.split(", ").toVector)
     modules.foldLeft(Initial)(_ + _)
+end Machine
 
 // The primary state machine state comprises the machine itself, the number of
 // button presses and a queue of outstanding pulses.
@@ -129,6 +130,7 @@ final case class MachineFSM(
         // In all other cases just discard the pulse and proceed
         case _ =>
           copy(queue = tail)
+end MachineFSM
 
 // The problem 1 state machine comprises the number of low and high pulses
 // processed, and whether the problem is complete (after 1000 presses). This
@@ -150,6 +152,7 @@ final case class Problem1FSM(
 
   // The result is the product of lows and highs
   def solution: Option[Long] = Option.when(complete)(lows * highs)
+end Problem1FSM
 
 object Problem1FSM:
   final val Initial = Problem1FSM(0, 0, false)
@@ -172,7 +175,7 @@ def part1(lines: Vector[String]): Long =
 // records the number of button presses to reach this state.
 
 final case class Problem2FSM(
-  cycles: Map[ModuleName, Long],
+  cycles: Map[ModuleName, Long]
 ):
   inline def +(state: MachineFSM): Problem2FSM = state.queue.headOption match
     case Some(Pulse(src, _, true)) if cycles.contains(src) => copy(cycles = cycles + (src -> state.presses))
@@ -183,6 +186,7 @@ final case class Problem2FSM(
 
   private def lcm(list: Iterable[Long]): Long      = list.foldLeft(1L)((a, b) => b * a / gcd(a, b))
   @tailrec private def gcd(x: Long, y: Long): Long = if y == 0 then x else gcd(y, x % y)
+end Problem2FSM
 
 object Problem2FSM:
   def apply(machine: Machine): Problem2FSM =

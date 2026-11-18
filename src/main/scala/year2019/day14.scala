@@ -44,6 +44,7 @@ def solve(factory: Factory, fuel: Long): Long =
           need2 -> spare2.add(key, chunks * multiplier - qty2)
     .findMap: (need, _) =>
       Option.when(need.keySet == Set("ORE"))(need("ORE"))
+end solve
 
 type Reagents = Map[String, Long]
 type Factory  = Map[String, (Reagents, Long)]

@@ -53,6 +53,7 @@ def part2(input: String): Long =
                 indices <- buttons.headOption
                 joltage <- joltage.decrement(indices)
               yield (joltage, buttons, pushed + 1)
+end part2
 
 extension (self: Vector[Int])
   def decrement(indices: BitSet): Option[Vector[Int]] =
@@ -61,4 +62,4 @@ extension (self: Vector[Int])
 extension (self: String)
   def parse: Vector[(lights: BitSet, buttons: Vector[BitSet], joltages: Vector[Int])] = self.linesv.collect:
     case s"[$str] $buttons {${IV(jolts)}}" =>
-      (BitSet(str.findIndices('#') *), buttons.split(" ").toVector.map(s => BitSet(s.integers *)), jolts)
+      (BitSet(str.findIndices('#')*), buttons.split(" ").toVector.map(s => BitSet(s.integers*)), jolts)

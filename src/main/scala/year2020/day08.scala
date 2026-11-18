@@ -30,6 +30,7 @@ def part2(input: String): Long =
       .findFirst: (pc, _, visited) =>
         visited(pc) || pc == program.size
     Option.when(pc == program.size)(acc)
+end part2
 
 def execute(program: Vector[(String, Int)]): Iterator[(Int, Long, Set[Int])] =
   Iterator

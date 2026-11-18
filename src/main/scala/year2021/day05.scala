@@ -15,8 +15,7 @@ val sample: String = load("sample.txt")
 val actual: String = load("actual.txt")
 
 def part1(input: String): Long =
-  input
-    .parse
+  input.parse
     .filter: (v0, v1) =>
       v0.x == v1.x || v0.y == v1.y
     .flatMap: (v0, v1) =>
@@ -25,8 +24,7 @@ def part1(input: String): Long =
     .count(_._2 > 1)
 
 def part2(input: String): Long =
-  input
-    .parse
+  input.parse
     .flatMap: (v0, v1) =>
       v0 to v1
     .toBag

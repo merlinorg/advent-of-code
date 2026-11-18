@@ -33,6 +33,7 @@ def part2(input: String): Long =
       case 7 => if loop(packet.children(0)) == loop(packet.children(1)) then 1 else 0
       case _ => packet.literal
   loop(input.parse)
+end part2
 
 case class Packet(
   version: Int,
@@ -75,6 +76,8 @@ extension (self: String)
           val (tail, packet) = bits.parseOne
           loop(tail, n - 1, packets :+ packet)
       loop(rest.drop(12), rest.slice(1, 12).parseBinary, Vector.empty)
+    end if
+  end parseOne
 
   private def parseLiteral: (String, Long) =
     @tailrec def loop(bits: String, sum: Long): (String, Long) =
@@ -82,3 +85,4 @@ extension (self: String)
       if bits.head == '0' then (bits.drop(5), next)
       else loop(bits.drop(5), next)
     loop(self, 0)
+end extension

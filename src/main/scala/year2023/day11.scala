@@ -21,14 +21,14 @@ extension (pt: Point) private infix def Δ(op: Point): Long = (pt._1 - op._1).ab
 
 private def inflate(
   lines: Vector[Vector[Char]],
-  factor: Long
+  factor: Long,
 ): IndexedSeq[Long] =
   lines.scanLeft(0L): (offset, line) =>
     if !line.contains('#') then offset + factor else offset + 1
 
 private def allStars(
   lines: Vector[String],
-  factor: Long
+  factor: Long,
 ): Vector[Point] =
   val xs = inflate(lines.transpose, factor)
   val ys = inflate(lines.map(_.toVector), factor)
@@ -37,6 +37,7 @@ private def allStars(
     (chr, x)  <- line.zip(xs)
     if chr == '#'
   yield x -> y
+end allStars
 
 def part1(lines: Vector[String]): Long =
   allStars(lines, 2).combinations(2).toList.sumMap(v => v(0) Δ v(1))

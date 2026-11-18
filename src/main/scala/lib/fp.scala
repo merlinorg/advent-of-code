@@ -2,7 +2,6 @@ package org.merlin.aoc
 package lib
 package fp
 
-
 // category theory
 
 trait Semigroup[A]:

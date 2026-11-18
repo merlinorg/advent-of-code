@@ -33,11 +33,12 @@ private def solve(input: String, iter: Int): Long =
     case ((_, c), count) => c -> count
 
   counts.values.max - counts.values.min
+end solve
 
 extension (self: String)
   def parse: (Vector[Char], Map[(Char, Char), Char]) =
     self.linesv.bichunk.bimap(
       _.head.toVector,
       _.collectToMap:
-        case s"$xy -> ${C(c)}" => ((xy(0), xy(1)), c)
+        case s"$xy -> ${C(c)}" => ((xy(0), xy(1)), c),
     )

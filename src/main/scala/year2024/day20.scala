@@ -36,3 +36,4 @@ def solve(maze: Vector[String], cheat: Long): Long =
         .count: (loc1, dst1) =>
           val dist = loc0.manhattan(loc1)
           (dist <= cheat) && (dst1 - dst0 - dist >= picos)
+end solve

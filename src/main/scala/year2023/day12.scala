@@ -19,7 +19,7 @@ val actual: Vector[String] = loadv("actual.txt")
 private def loop(
   springs: String,
   counts: List[Int],
-  memo: mutable.Map[(String, Int), Long] = mutable.Map.empty
+  memo: mutable.Map[(String, Int), Long] = mutable.Map.empty,
 ): Long =
   memo.getOrElseUpdate(
     springs -> counts.length,
@@ -31,7 +31,7 @@ private def loop(
           .filter: i =>
             strMatch(springs, '.', i) && strMatch(springs.substring(i), '#', head)
           .sumMap: i =>
-            loop(springs.substring(i + head), tail, memo)
+            loop(springs.substring(i + head), tail, memo),
   )
 
 private def strMatch(s: String, c: Char, n: Int): Boolean =

@@ -13,7 +13,7 @@ import lib.{*, given}
 
 val sample1: String = load("sample1.txt")
 val sample2: String = load("sample2.txt")
-val actual: String = load("actual.txt")
+val actual: String  = load("actual.txt")
 
 def part1(input: String): Long =
   val (rules, inputs) = input.parse
@@ -28,7 +28,7 @@ def part2(input: String): Long =
 
 val Overrides = Map(
   8  -> Set(Vector(42), Vector(42, 8)),
-  11 -> Set(Vector(42, 31), Vector(42, 11, 31))
+  11 -> Set(Vector(42, 31), Vector(42, 11, 31)),
 )
 
 type Rule = Char | Set[Vector[Int]]

@@ -31,11 +31,12 @@ object queue:
       val queue = mutable.Queue(a)
       queue.obliterator.foreach: a =>
         queue.enqueueAll(f(a))
- 
+  end Queue
+
   // see also:
   //  def bfsMap[A, B](a: A)(f: A => Either[Iterable[A], B]): Vector[B] =
   //    bfsImpl[A, B, mutable.ArrayBuffer[B]](a, mutable.ArrayBuffer.empty[B], _ += _)(f).toVector
-    
+
   trait Priority[A]:
     type Dedup
     def ordering: Ordering[A]
@@ -54,6 +55,7 @@ object queue:
       override type Dedup = D
       override def ordering: Ordering[A]  = ord
       override def dedup(a: A): Option[D] = f(a)
+  end Priority
 
   object PriorityQueue:
     def unfold[A, B](a: A*)(using P: Priority[A])(f: A => Either[Seq[A], B]): B =
@@ -67,8 +69,11 @@ object queue:
             case Right(b) => result = Some(b)
             case Left(a)  => queue.enqueue(a*)
       result.get
+    end unfold
 
     def unfoldU[A: Ordering](a: IterableOnce[A])(f: A => Seq[A]): Unit =
       val queue = mutable.PriorityQueue.from(a)
       queue.obliterator.foreach: a =>
         queue.enqueue(f(a)*)
+  end PriorityQueue
+end queue

@@ -46,6 +46,7 @@ enum Value:
     case (Sequence(_), Sequence(_ +: _))              => -1
     case (Sequence(_ +: _), Sequence(_))              => 1
     case _                                            => 0
+end Value
 
 object Value:
   def unapply(s: String): Option[Value] =
@@ -61,6 +62,8 @@ object Value:
           .findMap: (i, values) =>
             (s(i) == ']').option((i + 1, Sequence(values)))
     s.nonEmpty.option(parse(0)(1))
+  end unapply
+end Value
 
 extension (string: String)
   def parse: Vector[Value] =

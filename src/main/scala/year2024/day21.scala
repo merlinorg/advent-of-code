@@ -35,7 +35,7 @@ def solve(lines: Vector[String], robots: Int): Long =
     bfsFoldl((src, Vector.empty[Char])): (loc, keys) =>
       (loc == dst).either(
         if stage < robots then shortedSolution(keys :+ 'A', stage + 1) else keys.length + 1L,
-        (loc +-> dst).filterNot(dir => pad.is(loc + dir, ' ')).map(dir => (loc + dir, keys :+ DirKeys(dir)))
+        (loc +-> dst).filterNot(dir => pad.is(loc + dir, ' ')).map(dir => (loc + dir, keys :+ DirKeys(dir))),
       )
 
   def shortedSolution(sequence: Vector[Char], stage: Int): Long =
@@ -48,6 +48,7 @@ def solve(lines: Vector[String], robots: Int): Long =
 
   lines.foldMap: line =>
     shortedSolution(line.toVector, 0) * line.init.toLong
+end solve
 
 private val Keypad  = Vector("789", "456", "123", " 0A")
 private val Dirpad  = Vector(" ^A", "<v>")

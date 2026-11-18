@@ -43,7 +43,9 @@ object Vec3Ops:
     def rotations: Vector[Vec3] =
       (0 to 23).toVector.scanLeft(vec): (vec, i) =>
         if i == 12 then vec.roll.turn.roll.roll else if i % 4 == 0 then vec.roll else vec.turn
+  end extension
 
   object Vec3:
     def unapply(s: String): Option[Vec3] = PartialFunction.condOpt(s):
       case s"${I(x)},${I(y)},${I(z)}" => (x, y, z)
+end Vec3Ops

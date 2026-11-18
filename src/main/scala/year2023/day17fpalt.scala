@@ -38,10 +38,12 @@ private final case class State(queue: SortedSet[(Int, Crucible)], seen: Set[Cruc
     yield heatLoss -> moved
 
     State(queue.tail ++ moves, seen ++ moves.map(_._2))
+  end update
 
   def solution(city: Board, min: Int): Option[Long] =
     queue.headOption.collect:
       case (heatLoss, crucible) if crucible.loc == city.se && crucible.count >= min => heatLoss
+end State
 
 private def solve(city: Board, min: Int, max: Int): Long =
   Iterator

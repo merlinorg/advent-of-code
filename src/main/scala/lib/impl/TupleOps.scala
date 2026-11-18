@@ -30,5 +30,6 @@ object TupleOps:
     //    inline def map1[B](f: Tuple.Union[T] => B): TupleAs[T, B]     = self.map[? => B](f)
     //    def sum(using N: Numeric[Tuple.Union[T]]): Tuple.Union[T]     =
     //      self.toList.foldLeft(N.zero)((a, b) => N.plus(a, b))
-    def toSet: Set[Tuple.Union[T]]                           =
+    def toSet: Set[Tuple.Union[T]] =
       self.productIterator.toSet.asInstanceOf[Set[Tuple.Union[T]]]
+end TupleOps

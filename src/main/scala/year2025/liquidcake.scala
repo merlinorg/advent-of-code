@@ -60,6 +60,7 @@ def part2(input: String): Long =
       row.toVector.selectSplit(_.asDigit % 2 == 1)
     .sumMap: odd =>
       odd.mkString.toLong
+end part2
 
 extension (self: Vector[String])
   def charIndices(char: Char): Vector[Vec2] =
@@ -72,6 +73,7 @@ extension (self: Vector[String])
   def number(indices: Vector[Vec2]): Long =
     indices.foldLeft(0L): (acc, pos) =>
       acc * 10 + self(pos).asDigit
+end extension
 
 extension (self: String)
   def parse: (Vector[String], Vector[(Char, Rule)], Vector[String]) =

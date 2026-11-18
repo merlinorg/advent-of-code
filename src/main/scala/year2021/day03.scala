@@ -17,7 +17,7 @@ val sample: String = load("sample.txt")
 val actual: String = load("actual.txt")
 
 def part1(input: String): Long =
-  val parsed                       = input.linesv
+  val parsed                    = input.linesv
   def rate(most: Boolean): Long =
     def digit(pos: Int): Char =
       if (parsed.count(_(pos) == '1') > parsed.length / 2) == most then '1' else '0'
@@ -25,7 +25,7 @@ def part1(input: String): Long =
   Vector(true, false).map(rate).product
 
 def digit(parsed: Vector[String], pos: Int, most: Boolean): Char =
-  if (parsed.count(_(pos) == '1') >= (parsed.length +1 / 2)) == most then '1' else '0'
+  if (parsed.count(_(pos) == '1') >= (parsed.length + 1 / 2)) == most then '1' else '0'
 
 def part2(input: String): Long =
   @tailrec def loop(input: Vector[String], pos: Int, most: Boolean): Long =

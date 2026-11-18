@@ -38,6 +38,7 @@ def part1Alt(input: String): Long =
     if range.contains(candidate * multiplicand)
   yield candidate * multiplicand
   invalid.sum
+end part1Alt
 
 def part2(input: String): Long =
   input.parse.iterator.flatten

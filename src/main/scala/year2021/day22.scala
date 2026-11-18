@@ -17,7 +17,7 @@ import scala.collection.parallel.CollectionConverters.*
 
 val sample1: String = load("sample1.txt")
 val sample2: String = load("sample2.txt")
-val actual: String = load("actual.txt")
+val actual: String  = load("actual.txt")
 
 def part1(input: String): Long =
   input.parse
@@ -64,6 +64,7 @@ def split(cs: Seq[Cuboid], d: Cuboid): Seq[Cuboid] =
     yield c
 
   cs.par.flatMap(splitCuboid(_, d)).to(Seq)
+end split
 
 type Cuboid = (Vec2, Vec2, Vec2)
 

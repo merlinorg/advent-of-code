@@ -41,6 +41,7 @@ def part2(input: String): Long =
     .flatMap: (value, index) =>
       Option.when(result(index).startsWith("departure"))(value.toLong)
     .product
+end part2
 
 extension (self: String)
   def parse: (Map[String, Vector[Range]], Vector[Int], Vector[Vector[Int]]) =
@@ -51,5 +52,6 @@ extension (self: String)
           prop -> Vector(f0 to t0, f1 to t1)
       ,
       parts(1)(1).integers,
-      parts(2).drop(1).map(_.integers)
+      parts(2).drop(1).map(_.integers),
     )
+end extension

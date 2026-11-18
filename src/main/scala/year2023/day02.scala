@@ -56,3 +56,4 @@ def part2(lines: Vector[String]): Long =
         minima("red") * minima("green") * minima("blue")
 
   powers.sum
+end part2

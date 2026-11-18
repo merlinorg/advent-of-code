@@ -40,6 +40,7 @@ def part2(input: String): Long =
   solve(map, start, gales2).zipWithIndex.findMap:
     case ((positions, _), index) =>
       positions(finish).option(index + count1 + count2)
+end part2
 
 def solve(map: Vector[String], loc: Vec2, gales: Gales): Iterator[(Set[Vec2], Gales)] =
   Iterator.iterate(Set(loc) -> gales):
@@ -73,3 +74,4 @@ extension (self: Vector[String])
             acc.updatedWith(step(loc, dir)):
               case None    => Some(Vector(dir))
               case Some(v) => Some(v :+ dir)
+end extension

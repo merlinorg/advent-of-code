@@ -4,7 +4,7 @@ package lib
 import scala.collection.mutable
 
 object memo:
-  
+
   extension [A, B](self: mutable.Map[A, B]) def memo(a: A)(b: => B): B = self.getOrElseUpdate(a, b)
 
   def memoize[A, B](f: A => B): A => B = f.memoized
@@ -35,3 +35,4 @@ object memo:
     def memoized: A => B =
       val memo = mutable.Map.empty[A, B]
       a => memo.getOrElseUpdate(a, self(a))
+end memo

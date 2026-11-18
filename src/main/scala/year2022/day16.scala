@@ -43,6 +43,7 @@ def solve(valves: Map[String, Valve], minutes: Int, exclude: Set[String]): Long 
         dests.foreach: (dst, dist) =>
           if !opened(dst) then queue.enqueue((dst, opened, time - dist, total))
   visited.values.max
+end solve
 
 type Valve = (Int, Map[String, Int])
 

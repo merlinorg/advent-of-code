@@ -30,6 +30,7 @@ def part2(input: String): Long =
           !locs(neighbour) && map(neighbour)._1 != 0L
       Option.when(visit.nonEmpty)(locs ++ visit)
     .size - 1
+end part2
 
 def navigate(input: String): Map[Vec2, (Long, Int)] =
   val visited = mutable.Map(Origin -> (0L, 0))
@@ -45,3 +46,4 @@ def navigate(input: String): Map[Vec2, (Long, Int)] =
     yield (next, drone, 1 + steps, output)
 
   visited.toMap
+end navigate

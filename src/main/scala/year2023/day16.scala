@@ -28,6 +28,7 @@ private final case class Photon(x: Int, y: Int, dx: Int, dy: Int): // A certain 
     case '|' if dx != 0 => List(redirect(0, -1), redirect(0, 1))
     case '-' if dy != 0 => List(redirect(-1, 0), redirect(1, 0))
     case _              => List(this)
+end Photon
 
 private final case class State(energized: Set[(Int, Int)], seen: Set[Photon], photons: List[Photon]):
   def update(board: Vector[String]): State =
@@ -40,6 +41,7 @@ private final case class State(energized: Set[(Int, Int)], seen: Set[Photon], ph
       moved      = photon.move if moved.x >=< board.length && moved.y >=< board.length
       reflected <- moved.reflect(board(moved.y)(moved.x))
     yield reflected
+end State
 
 private def energized(photon0: Photon, board: Vector[String]): Long =
   Iterator

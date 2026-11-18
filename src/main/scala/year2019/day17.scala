@@ -46,6 +46,7 @@ def search(grid: Vector[String]): (Routine, Vector[Function]) =
       case Some(n) if n == total => Right(routine -> functions)
       case Some(n)               => Left(nextStates(routine, functions).map(_ :* n))
       case None                  => Left(Vector.empty)
+end search
 
 // Evaluate a routine+functions and return the number of places visited
 def evaluate(grid: Vector[String], start: Vec2, routine: Routine, functions: Vector[Function]): Option[Int] =

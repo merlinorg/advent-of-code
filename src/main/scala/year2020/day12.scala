@@ -25,6 +25,7 @@ def part1(input: String): Long =
     case ((loc, dir), (chr, amount))                             =>
       (loc + Dir(chr) * amount, dir)
   Origin |-| loc
+end part1
 
 def part2(input: String): Long =
   val (loc, _) = input.parse.foldLeft(Origin -> (10, -1)):
@@ -37,6 +38,7 @@ def part2(input: String): Long =
     case ((ship, waypoint), (chr, amount))                             =>
       (ship, waypoint + Dir(chr) * amount)
   Origin |-| loc
+end part2
 
 extension (self: String)
   def parse: Vector[(Char, Int)] =

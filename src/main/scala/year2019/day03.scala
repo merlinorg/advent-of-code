@@ -26,7 +26,7 @@ def part2(input: String): Long =
   val (first, second) = input.parse.map1: wire =>
     wire.foldLeft((position = Origin, visited = Map.empty[Vec2, Int], steps = 0)):
       case ((start, visited, steps), (direction, length)) =>
-        val end = start + direction * length
+        val end    = start + direction * length
         val places = (start + direction to end).zip(steps + 1 to steps + length).toMap
         (end, places ++ visited, steps + length)
   (first.visited.keySet & second.visited.keySet).minMap: loc =>

@@ -28,6 +28,7 @@ private final case class Crucible(x: Int, y: Int, dx: Int, dy: Int, count: Int):
     (count < max) ?? List(forward) ++ (count >= min) ?? List(turn, turnᛌ)
 
   def within(city: City): Boolean = x >=< city.head.length && y >=< city.length
+end Crucible
 
 private given Ordering[Crucible] = Ordering.by(Tuple.fromProductTyped)
 
@@ -41,10 +42,12 @@ private final case class State(queue: SortedSet[(Int, Crucible)], seen: Set[Cruc
     yield heatLoss -> moved
 
     State(queue.tail ++ moves, seen ++ moves.map(_._2))
+  end update
 
   def solution(city: City, min: Int): Option[Long] =
     queue.headOption.collect:
       case (heatLoss, c) if c.x == city.head.length - 1 && c.y == city.length - 1 && c.count >= min => heatLoss
+end State
 
 private def solve(city: City, min: Int, max: Int): Long =
   Iterator

@@ -31,12 +31,13 @@ def part2(input: String): Long =
     if shortestPath(
       xyz,
       loc => loc.x == min.x || loc.x == max.x || loc.y == min.y || loc.y == max.y || loc.z == min.z || loc.z == max.z,
-      loc => loc.neighbours.filterNot(blocks)
+      loc => loc.neighbours.filterNot(blocks),
     ).isEmpty
   yield xyz
   val solid  = blocks ++ voids
   blocks.sumMap: block =>
     block.neighbours.count(b => !solid(b))
+end part2
 
 extension (string: String)
   def parse: Set[(Int, Int, Int)] = string.linesIterator.collectToSet:

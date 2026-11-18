@@ -49,6 +49,7 @@ extension (self: Graph)
   def contains(name: String, value: String): Boolean = name == value || (self(name) match
     case Right(_)        => false
     case Left((a, _, b)) => contains(a, value) || contains(b, value))
+end extension
 
 type Graph = Map[String, Either[(String, Char, String), Long]]
 

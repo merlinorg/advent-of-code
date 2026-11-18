@@ -41,6 +41,7 @@ def solve(list: Vector[(Set[String], Set[String])]): Map[String, String] =
           .filterNot(allergens.contains)
           .flatMap: food =>
             loop(candidates.view.mapValues(_ - food).toMap - allergen, allergens + (food -> allergen))
+end solve
 
 extension (self: String)
   def parse: Vector[(Set[String], Set[String])] =

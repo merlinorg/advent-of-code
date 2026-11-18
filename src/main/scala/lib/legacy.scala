@@ -45,6 +45,7 @@ extension (self: NumericRange[Long])
     self.splitAt((1 + limit - self.head).toInt).swap
 
   def range: Long = if self.isEmpty then 0 else 1 + self.last - self.head
+end extension
 
 private def bfsImpl[A, B, C](a: A, z: C, append: (C, B) => C)(f: A => Either[Iterable[A], B]): C =
   var result = z
@@ -57,5 +58,5 @@ private def bfsImpl[A, B, C](a: A, z: C, append: (C, B) => C)(f: A => Either[Ite
 
 import lib.fp.Monoid
 
-def bfsFoldl[A, B : Monoid as M](a: A)(f: A => Either[Iterable[A], B]): B =
+def bfsFoldl[A, B: Monoid as M](a: A)(f: A => Either[Iterable[A], B]): B =
   bfsImpl(a, M.zero, M.combine)(f)

@@ -46,3 +46,4 @@ private def solve(map: Vector[String], dirs: Vector[String]): Long =
 
   result.locations.sumMap: loc =>
     if result.is(loc, 'O') || result.is(loc, '[') then loc.y * 100 + loc.x else 0
+end solve

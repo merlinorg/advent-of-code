@@ -30,6 +30,7 @@ def part2(input: String): Long =
           adjacency.countPaths(pair(0), pair(1))
         .product
     .sum
+end part2
 
 type AdjacencyList = Map[String, List[String]]
 

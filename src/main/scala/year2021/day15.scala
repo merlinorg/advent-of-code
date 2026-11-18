@@ -43,3 +43,4 @@ def solve(grid: Vector[String]): Long =
     nexts.foreach(best.update)
     queue.enqueue(nexts*)
   queue.head._2
+end solve

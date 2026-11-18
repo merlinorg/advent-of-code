@@ -48,3 +48,4 @@ extension (self: String)
 
   def parse: Set[Vec2] = self.linesv.gridIterator.collectToSet:
     case (loc, '#') => loc
+end extension

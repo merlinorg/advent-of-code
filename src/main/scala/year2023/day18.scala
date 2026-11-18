@@ -19,10 +19,12 @@ val actual: Vector[String] = loadv("actual.txt")
 extension (self: Dir.type) def byNum(i: Int): Dir = Dir.fromOrdinal((i + 1) % 4)
 
 private def parse1(lines: Vector[String]): Vector[Vec] =
-  lines.map { case s"$dir $count (#$_)" => Dir.byName(dir) * count.toInt }
+  lines.map:
+    case s"$dir $count (#$_)" => Dir.byName(dir) * count.toInt
 
 private def parse2(lines: Vector[String]): Vector[Vec] =
-  lines.map { case s"$_ $_ (#$color)" => Dir.byNum(color.takeRight(1).toInt) * Integer.parseInt(color.take(5), 16) }
+  lines.map:
+    case s"$_ $_ (#$color)" => Dir.byNum(color.takeRight(1).toInt) * Integer.parseInt(color.take(5), 16)
 
 private def area(vertices: Vector[Loc]): Long = // shoelace algorithm
   vertices.zip(vertices.tail).map((a, b) => a.x * b.y - b.x * a.y).sum.abs / 2

@@ -36,6 +36,7 @@ import lib.{*, given}
   println(equation1)
   println(equation0.size)
   println(equation1.size)
+end reduce
 
 val actual: String = load("actual.txt")
 
@@ -66,6 +67,7 @@ def compute(program: Vector[(String, String, String)], value: Long): Long =
     case ((model, variables), _)                   =>
       (model, variables)
   variables("z")
+end compute
 
 enum ALU:
   case Num(value: Long)
@@ -150,6 +152,7 @@ enum ALU:
     case Neq(lhs, rhs) => s"($lhs != $rhs)"
     case Num(n)        => s"$n"
     case Inp(i)        => s"i$i"
+end ALU
 
 extension (self: Map[String, Long])
   def getValue(value: String): Long =

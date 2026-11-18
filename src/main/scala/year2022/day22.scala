@@ -41,6 +41,7 @@ def solve(input: String, overflow: (Vector[String], Vec2, Vec2) => (Vec2, Vec2))
     case ((pos, dir), "R")    => (pos, dir.cw)
     case ((pos, dir), _)      => (pos, dir.ccw)
   4 * (1 + pos.x) + 1000 * (1 + pos.y) + Score(dir)
+end solve
 
 val Score = Map(East -> 0, South -> 1, West -> 2, North -> 3)
 
@@ -71,6 +72,8 @@ def overflow3DSample(map: Vector[String], pos: Vec2, dir: Vec2): (Vec2, Vec2) =
       case (-1, (0, y)) => ((side + y, side), South)                 // 1 -> 3
       case (-1, (1, y)) => ((side * 4 - 1 - y, side * 3 - 1), North) // 2 -> 6
       case (_, (_, y))  => ((side * 2 - 1 - y, side * 2 - 1), North) // 5 -> 3
+  end if
+end overflow3DSample
 
 def overflow3DActual(map: Vector[String], pos: Vec2, dir: Vec2): (Vec2, Vec2) =
   val side = map.length / 4
@@ -92,6 +95,8 @@ def overflow3DActual(map: Vector[String], pos: Vec2, dir: Vec2): (Vec2, Vec2) =
       case (-1, (1, y)) => ((y, side * 2), South)
       case (-1, (2, y)) => ((side, side - 1 - y), East)
       case (_, (_, y))  => ((side + y, 0), South)
+  end if
+end overflow3DActual
 
 val InstructionRE = """R|L|\d+""".r
 

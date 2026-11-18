@@ -87,3 +87,4 @@ def part2(lines: Vector[String]): Long =
   yield p
 
   insides.length
+end part2

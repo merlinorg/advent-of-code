@@ -20,7 +20,7 @@ def part1(input: String): Long =
     "AND D J", // nothing in D then don't jump
     "NOT A T", // nothing in A then jump
     "OR T J",
-    "WALK"
+    "WALK",
   )
 
   // These searches are generally intractable 30^N, so we need to provide as much help as we can
@@ -32,6 +32,7 @@ def part1(input: String): Long =
         x  <- Seq("B", "C", "T") // exclude sensors we've used
         y  <- Seq("J", "T")
       yield s"$op $x $y" +: program
+end part1
 
 def part2(input: String): Long =
   val initial = Vector(
@@ -42,7 +43,7 @@ def part2(input: String): Long =
     "AND D J", // nothing in D then don't jump
     "NOT A T", // nothing in A then jump
     "OR T J",
-    "RUN"
+    "RUN",
   )
   // println:(Computer(input, initial.mkString("", "\n", "\n").asciiLongs).runIOs.map(_.toChar).mkString)
   Queue.unfold(initial): program =>
@@ -53,3 +54,4 @@ def part2(input: String): Long =
         op <- Seq("NOT", "AND", "OR")
         y  <- Seq("J", "T")
       yield program.splice(3, 0, s"$op $x $y")
+end part2

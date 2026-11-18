@@ -36,7 +36,7 @@ case class Reindeer(score: Int, pos: Position, dir: Direction, path: Vector[Posi
   def neighbours: Vector[Reindeer] = Vector(
     Reindeer(score + 1, pos + dir, dir, path :+ (pos + dir)),
     Reindeer(score + 1000, pos, dir.cw, path),
-    Reindeer(score + 1000, pos, dir.ccw, path)
+    Reindeer(score + 1000, pos, dir.ccw, path),
   )
 
 given Priority[Int, Reindeer] = _.score
@@ -59,6 +59,7 @@ case class ReindeerState(
       rest.enqueueAll(neighbours),
       visited + (reindeer.pos -> reindeer.dir),
     )
+  end nextState
 
   def solution1: Option[Int] =
     Option(queue.firstValue).filter(_.pos == end).map(_.score)
@@ -66,6 +67,7 @@ case class ReindeerState(
   def solution2: Option[Int] =
     Option.when(queue.firstValue.pos == end):
       queue.firstValues.filter(_.pos == end).flatMap(_.path).distinct.size
+end ReindeerState
 
 object ReindeerState:
   def apply(input: String): ReindeerState =
@@ -127,3 +129,4 @@ extension [K, V](queue: PriorityQueue[K, V])
   def firstValue: V = firstValues.head
 
   def firstValues: Vector[V] = queue.valuesIterator.next()
+end extension

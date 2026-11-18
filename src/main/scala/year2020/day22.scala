@@ -39,6 +39,7 @@ def part2(input: String): Long =
   play(input.parse)
     .fold(_ ++ _)
     .score
+end part2
 
 type Hand = (Vector[Int], Vector[Int])
 

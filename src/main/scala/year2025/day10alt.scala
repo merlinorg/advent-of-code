@@ -35,6 +35,7 @@ def part1(input: String): Long =
             // Sum(ButtonPresses_i Where Button_i increments Joltage_j) = 2 * Parity_j + Light_j for some unconstrained parity
             joltage.indices.map: j =>
               buttons.filter(_(j)).map(buttonVars).sumExpr := parityVars(j) * 2 + (if lights(j) then 1 else 0)
+end part1
 
 def part2(input: String): Long =
   val machines = input.parse
@@ -48,6 +49,7 @@ def part2(input: String): Long =
             // Sum(ButtonPresses_i Where Button_i increments Joltage_j) = Joltage_j
             joltage.zipWithIndex.map: (v, j) =>
               buttons.filter(_(j)).map(buttonVars).sumExpr := Const(v)
+end part2
 
 extension (self: String)
   def parse: Vector[(lights: Set[Int], buttons: Vector[Set[Int]], joltages: Vector[Int])] = self.linesv.collect:

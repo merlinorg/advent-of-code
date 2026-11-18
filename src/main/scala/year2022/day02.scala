@@ -48,3 +48,4 @@ object Move:
   )
 
   def unapply(s: String): Option[Move] = byName.get(s)
+end Move

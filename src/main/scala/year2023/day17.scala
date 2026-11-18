@@ -27,6 +27,7 @@ private final case class Crucible(x: Int, y: Int, dx: Int, dy: Int, count: Int, 
   def within(city: Vector[String]): Boolean = x >=< city.head.length && y >=< city.length
 
   def loseHeat(city: Vector[String]): Crucible = copy(loss = loss + within(city) ?? city(y)(x).asDigit)
+end Crucible
 
 private given Ordering[Crucible] = Ordering.by(c => -c.loss)
 

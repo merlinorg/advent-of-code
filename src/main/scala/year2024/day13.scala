@@ -44,3 +44,4 @@ case class Game(ax: Long, ay: Long, bx: Long, by: Long, x: Long, y: Long):
       anum / aden -> bnum / bden
 
   def cost: Long = solution.fold(0L)(_ * 3 + _)
+end Game

@@ -6,4 +6,3 @@ object number:
 
   given Extrema[Long] = new Extrema(Long.MinValue, Long.MaxValue)
   given Extrema[Int]  = new Extrema(Int.MinValue, Int.MaxValue)
-  

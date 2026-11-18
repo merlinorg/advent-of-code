@@ -46,8 +46,10 @@ def solve(input: String): (Reindeer, mutable.PriorityQueue[Reindeer]) =
 
     visited.addOne(reindeer.pos -> reindeer.dir)
     queue.addAll(neighbours)
+  end while
 
   (queue.dequeue(), queue)
+end solve
 
 given Ordering[Reindeer] = Ordering.by(-_.score)
 

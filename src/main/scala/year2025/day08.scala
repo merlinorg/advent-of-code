@@ -20,7 +20,7 @@ def part1(input: String): Long =
   solve(junctions)
     .nth(
       if junctions.length == 20 then 10 else 1000,
-      _.circuits.toVector.map(_.size).sorted.takeRight(3).product
+      _.circuits.toVector.map(_.size).sorted.takeRight(3).product,
     )
 
 def part2(input: String): Long =

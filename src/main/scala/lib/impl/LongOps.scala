@@ -46,3 +46,5 @@ object LongOps:
       loop(self, mod, 0, 1)
 
     def big: BigInt = BigInt(self)
+  end extension
+end LongOps

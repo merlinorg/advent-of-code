@@ -39,6 +39,7 @@ object IntOps:
     @targetName("plusPosMod") def +%%(o: Int)(using M: IntMod): Int  = (self + o) %% M
     @targetName("minusMod") def -%(o: Int)(using M: IntMod): Int     = (self - o)  % M
     @targetName("minusPosMod") def -%%(o: Int)(using M: IntMod): Int = (self - o) %% M
+  end extension
 
   private[impl] inline def posMod(a: Int, b: Int): Int = a %% b
 
@@ -48,3 +49,4 @@ object IntOps:
 
   object IntMod:
     def apply(i: Int): IntMod = i
+end IntOps

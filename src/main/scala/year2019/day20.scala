@@ -17,7 +17,7 @@ import scala.collection.mutable
 
 val sample1: String = load("sample1.txt")
 val sample2: String = load("sample2.txt")
-val actual: String = load("actual.txt")
+val actual: String  = load("actual.txt")
 
 def part1(input: String): Long =
   val grid                       = input.linesv
@@ -39,6 +39,7 @@ def part2(input: String): Long =
           .map: (dst, cost) =>
             ((level + cost.levels) *: dst) -> (steps + cost.steps)
           .filter(t => t._1._1 >= 0)
+end part2
 
 type Cost = (steps: Int, levels: Int)
 
@@ -76,3 +77,4 @@ def analyze(grid: Vector[String]): (Vec2, Vec2, Map[Vec2, Vector[(Vec2, Cost)]])
   val start  = portalMap(Set('A')).head
   val finish = portalMap(Set('Z')).head
   (start, finish, distances)
+end analyze

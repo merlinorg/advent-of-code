@@ -22,6 +22,7 @@ object svg:
 
     def writeTo(file: String): Unit =
       Files.write(Paths.get(file), toString.getBytes("UTF-8"))
+  end Svg
 
   trait SvgEl:
     def range: Pair[Vec2]
@@ -39,3 +40,4 @@ object svg:
 
     def toSvg(strokeWidth: Double): String =
       s"""<circle cx="${center.x}" cy="${center.y}" r="$radius" style="stroke:$stroke;fill:$fill;stroke-width:$strokeWidth" />"""
+end svg

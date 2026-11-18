@@ -30,6 +30,7 @@ def part1(input: String): Long =
       Option.when(visited(bugs)):
         bugs.sumMap: (x, y) =>
           2L ** (y * dim.x + x)
+end part1
 
 def part2(input: String): Long =
   val grid = input.linesv
@@ -42,6 +43,7 @@ def part2(input: String): Long =
           !bugs(bug) && (count == 1 || count == 2)
       bugs.filter(bug => bug.hyperNeighbours.count(bugs) == 1) ++ newBugs
     .nth(if input == sample then 10 else 200, _.size)
+end part2
 
 extension (self: Vec3)
   def hyperNeighbours: Iterable[Vec3] =
@@ -58,6 +60,7 @@ extension (self: Vec3)
       else Seq((level, x, y - 1)),
       if y == 4 then Seq((level - 1, 2, 3))
       else if y == 1 && x == 2 then (0 until 5).map(x => (level + 1, x, 0))
-      else Seq((level, x, y + 1))
+      else Seq((level, x, y + 1)),
     ).flatten.filter:
       case (_, x, y) => x >= 0 && y >= 0 && x < 5 && y < 5
+end extension

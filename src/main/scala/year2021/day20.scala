@@ -33,6 +33,7 @@ def solve(input: String, iter: Int): Long =
       result.toVector.map(_.mkString)
     .nth(iter)
     .sumMap(_.countA('#'))
+end solve
 
 extension (self: String)
   def parse: (String, Vector[String]) =

@@ -19,9 +19,11 @@ def part1(lines: Vector[String]): Long =
   lines.map(_.longs).count(safe)
 
 def part2(lines: Vector[String]): Long =
-  lines.map(_.longs).count: numbers =>
-    safe(numbers) || numbers.indices.exists: index =>
-      safe(numbers.splice(index, 1))
+  lines
+    .map(_.longs)
+    .count: numbers =>
+      safe(numbers) || numbers.indices.exists: index =>
+        safe(numbers.splice(index, 1))
 
 private def safe(numbers: Vector[Long]): Boolean =
   (numbers == numbers.sorted || numbers == numbers.sorted.reverse) &&

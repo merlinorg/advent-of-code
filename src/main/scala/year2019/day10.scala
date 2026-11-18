@@ -37,6 +37,7 @@ def part2(input: String): Long =
         asteroid -> (asteroids - asteroid, obliterate.tail)
     .nth(199)
     .fold(_ * 100 + _)
+end part2
 
 extension (self: Set[Vec2])
   def visibleFrom(asteroid: Vec2): Iterable[Vec2] =

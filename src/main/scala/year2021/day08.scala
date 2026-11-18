@@ -33,6 +33,7 @@ def part2(input: String): Long =
           digits.indexOf(permute(signals, solution))
         .mkString
         .toLong
+end part2
 
 val digits =
   Vector("abcefg", "cf", "acdeg", "acdfg", "bcdf", "abdfg", "abdefg", "acf", "abcdefg", "abcdfg").map(_.toSet)

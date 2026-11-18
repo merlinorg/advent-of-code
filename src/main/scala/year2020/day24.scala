@@ -46,5 +46,5 @@ val TileDir = Map(
   "ne" -> North,
   "se" -> SouthEast,
   "nw" -> NorthWest,
-  "sw" -> South
+  "sw" -> South,
 )

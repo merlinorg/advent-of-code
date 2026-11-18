@@ -17,6 +17,7 @@ object BFS:
       queue.addAll(neighbours.map(path :+ _))
 
     queue.headOption
+  end shortestPath
 
   def countPaths[A](start: A, endF: A => Boolean, neighbourF: A => Iterable[A]): Long =
     memoized[Long](start): (loc, loop) =>
@@ -38,3 +39,4 @@ object BFS:
     Queue.unfoldU(start): current =>
       neighbourF(current).filter(visited.add)
     visited.toSet
+end BFS

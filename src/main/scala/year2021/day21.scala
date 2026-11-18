@@ -31,6 +31,7 @@ def part1(input: String): Long =
   iterator.findMap: (_, s1, _, s2, d) =>
     Option.when(s1 >= 1000 || s2 >= 1000):
       d * (if s1 >= 1000 then s2 else s1)
+end part1
 
 val Rolls = for
   i <- 1 to 3
@@ -54,13 +55,14 @@ def part2(input: String): Long =
             if who then s1 + p else s1,
             if who then p2 else p,
             if who then s2 else s2 + p,
-            !who
+            !who,
           )
       scores.foldLeft(0L -> 0L): (a, b) =>
         (a._1 + b._1, a._2 + b._2)
 
   val (p1, p2) = input.parse
   solve(p1, 0, p2, 0, true).fold(_ max _)
+end part2
 
 extension (self: String)
   def parse: (Int, Int) =

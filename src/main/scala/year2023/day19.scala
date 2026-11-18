@@ -28,7 +28,9 @@ private val In     = "in"
 private type Part  = Map[Rating, Long]
 private type Parts = Map[Rating, NumericRange[Long]]
 
-extension (self: Char) private def toRating: Rating = self match { case rating: Rating => rating }
+extension (self: Char)
+  private def toRating: Rating = self match
+    case rating: Rating => rating
 
 // a rule defines to which workflow a part goes, optionally based on a condition
 
@@ -56,8 +58,9 @@ extension (self: Vector[String])
       _.map:
         case s"{$part}" =>
           part.commaSeparated.mapToMap:
-            case s"$rating=$value" => rating.head.toRating -> value.toLong
+            case s"$rating=$value" => rating.head.toRating -> value.toLong,
     )
+end extension
 
 // divides parts according to a rule into which parts go to a new workflow and which continue processing
 
@@ -78,6 +81,7 @@ def part1(lines: Vector[String]): Long =
     case workflow => loop(workflows(workflow).find(_.matches(part)).get.next, part)
 
   parts.sumMap(loop(In, _))
+end part1
 
 // part 2, push all the part ranges through the workflows, splitting as necessary, until they reach A
 
@@ -90,3 +94,4 @@ def part2(lines: Vector[String]): Long =
     case workflow => workflows(workflow).mapS(parts)(routeParts).sumMap(loop)
 
   loop(In, "amxs".toVector.mapToMap(_.toRating -> (1L until 4001L)))
+end part2

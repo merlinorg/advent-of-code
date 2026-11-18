@@ -35,6 +35,7 @@ def part2(input: String): Long =
       case ((true, acc), x)  => (ranges.exists(_.contains(x + 1)), acc)
     result
   loc.x * 4000000L + loc.y
+end part2
 
 type Sensor = ((Int, Int), (Int, Int), Int)
 

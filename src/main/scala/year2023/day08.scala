@@ -42,3 +42,4 @@ def part2(lines: Vector[String]): Long =
     .indexWhere(_.endsWith("Z"))
 
   rules.keys.filter(_.endsWith("A")).map(count).lcm
+end part2

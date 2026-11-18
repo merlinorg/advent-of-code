@@ -31,5 +31,5 @@ def part2(input: String): Long =
 extension (self: String)
   def parse: (Set[Interval], Vector[Long]) = self.linesv.bichunk.bimap(
     _.flatMap(Interval.unapply).toSet,
-    _.map(_.toLong)
+    _.map(_.toLong),
   )

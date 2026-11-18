@@ -22,7 +22,7 @@ def part1(lines: Vector[String]): Long =
       (self, pattern) =>
         pattern.isEmpty || towels.exists: towel =>
           pattern.startsWith(towel) && self(pattern.substring(towel.length)),
-      _
+      _,
     )
   )
 
@@ -50,6 +50,7 @@ def part2(lines: Vector[String]): Long =
       case done                                                                                      => done
     .findMap:
       case (_, _, patterns, total) => Option.when(patterns.isEmpty)(total)
+end part2
 
 private def parse(lines: Vector[String]): (Vector[String], Vector[String]) =
   (lines(0).split(", ").toVector, lines.drop(2))

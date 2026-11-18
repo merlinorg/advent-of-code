@@ -23,7 +23,7 @@ object Vec2Ops:
     "NU^" -> North,
     "SDv" -> South,
     "ER>" -> East,
-    "WL<" -> West
+    "WL<" -> West,
   ).flatMap((str, dir) => str.map(_ -> dir))
 
   val CardinalDirections = Vector(North, East, South, West)
@@ -77,8 +77,10 @@ object Vec2Ops:
 
     infix def until(dest: Vec2): Iterator[Vec2] =
       Iterator.iterate(vec)(vec => vec + (dest - vec).sign).takeUntil(_ == dest)
+  end extension
 
   object Vec2:
     def unapply(s: String): Option[Vec2] = PartialFunction.condOpt(s):
-      case s"${I(x)},${I(y)}" => (x, y)
+      case s"${I(x)},${I(y)}"  => (x, y)
       case s"${I(x)}, ${I(y)}" => (x, y)
+end Vec2Ops

@@ -227,3 +227,4 @@ class Test extends AnyFreeSpec with Matchers:
       }
     }
   }
+end Test

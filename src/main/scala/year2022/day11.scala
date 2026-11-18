@@ -43,6 +43,7 @@ def solve(monkeys: Vector[Monkey], iterations: Int, reduce: Long => Long): Long 
         (index == monkeys.length).option(monkeys)
 
   it.nth(iterations).map(v => v(6)).sorted.takeRight(2).product
+end solve
 
 type Monkey = (Vector[Long], Char, String, Long, Int, Int, Long)
 
@@ -54,6 +55,7 @@ extension (string: String)
           s"  Operation: new = old ${C(op)} $value",
           s"  Test: divisible by ${L(div)}",
           s"    If true: throw to monkey ${I(ifTrue)}",
-          s"    If false: throw to monkey ${I(ifFalse)}"
+          s"    If false: throw to monkey ${I(ifFalse)}",
         ) =>
       (items, op, value, div, ifTrue, ifFalse, 0L)
+end extension

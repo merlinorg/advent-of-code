@@ -38,6 +38,7 @@ extension (self: Board)
     loop(source, Set.empty, 0)
 
     results.toVector
+  end computeNeighbours
 
   // compute graph of all nodes to their immediate
   private def computeGraph(start: Loc, end: Loc): Graph =
@@ -53,6 +54,8 @@ extension (self: Board)
     loop(start)
 
     result.toMap
+  end computeGraph
+end extension
 
 def part1(board: Board): Long =
   val start = Loc(0, 1)
@@ -70,5 +73,6 @@ def part1(board: Board): Long =
       (lengths :+ longest).max
 
   loop(start, Set.empty, 0, 0)
+end part1
 
 def part2(board: Board): Long = part1(board.map(_.replaceAll("[^#]", ".")))

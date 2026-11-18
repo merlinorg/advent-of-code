@@ -10,3 +10,4 @@ object EitherOps:
 
   class RightProjector[L]:
     def apply[R](r: R): Either[L, R] = Right(r)
+end EitherOps

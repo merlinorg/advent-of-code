@@ -33,6 +33,7 @@ case class Computer(pc: Long, memory: Map[Long, Long], input: Vector[Long], outp
     case 7                  => copy(pc = pc + 4, memory = memory.updated(a(3), if r(1) < r(2) then 1 else 0))
     case 8                  => copy(pc = pc + 4, memory = memory.updated(a(3), if r(1) == r(2) then 1 else 0))
     case 9                  => copy(pc = pc + 2, relative = relative + r(1))
+end Computer
 
 object Computer:
   def apply(program: String, input: Vector[Long] = Vector.empty, poke: Map[Long, Long] = Map.empty): Computer =

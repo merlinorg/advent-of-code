@@ -40,6 +40,7 @@ private def solve(grid: Vector[String], origins: String): Long =
           .map: (c, dist) =>
             if c.isLower && !keys(c) then (locs - loc + c, keys + c, steps + dist, Set.empty)
             else (locs - loc + c, keys, steps + dist, visited + c)
+end solve
 
 // The distances from each symbol to its connected symbols
 private def distances(grid: Vector[String]): Map[Char, Vector[(Char, Int)]] =
@@ -74,3 +75,4 @@ extension (self: Vector[String])
       start + NorthWest -> '4',
     ).foldLeft(self):
       case (grid, (loc, char)) => grid.updated(loc, char)
+end extension

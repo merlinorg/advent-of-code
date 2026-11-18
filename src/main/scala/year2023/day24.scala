@@ -88,3 +88,4 @@ def part2(lines: Vector[String]): Long =
       findOrigin(hailsXZ, spiral.x, spiral.y)
 
   x + y + z
+end part2

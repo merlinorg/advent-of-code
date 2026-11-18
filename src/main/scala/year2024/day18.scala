@@ -57,5 +57,5 @@ private def parse(lines: Vector[String]): (Int, Int, Vector[Loc]) = (
   if lines.length == 25 then 7 else 71,
   if lines.length == 25 then 12 else 1024,
   lines.collect:
-    case s"${L(x)},${L(y)}" => Loc(x, y)
+    case s"${L(x)},${L(y)}" => Loc(x, y),
 )

@@ -18,4 +18,5 @@ object IterableOps:
 
     def crossProduct: Iterable[(A, A)] =
       self.flatMap(a => self.map(a -> _))
-    
+  end extension
+end IterableOps

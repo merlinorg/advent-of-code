@@ -30,7 +30,7 @@ def solve(grid: Vector[String], start: Vec2, end: Vec2): Option[Int] =
     _ == end,
     pos =>
       pos.neighbours.filter: neighbour =>
-        grid.get(neighbour).exists(_ - grid(pos) <= 1)
+        grid.get(neighbour).exists(_ - grid(pos) <= 1),
   ).map(_.length - 1)
 
 extension (string: String)

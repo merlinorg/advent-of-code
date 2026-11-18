@@ -76,6 +76,7 @@ case class Machine(gates: Map[String, Gate], inputs: Map[String, Long]):
   def inGates(key: String): Set[String] = gates.get(key) match
     case Some((i0, i1), _, _) => Set(key) ++ inGates(i0) ++ inGates(i1)
     case None                 => Set.empty
+end Machine
 
 def pad(prefix: String, i: Long) = if i < 10 then s"${prefix}0$i" else s"$prefix$i"
 
@@ -88,6 +89,7 @@ enum Op:
     case OR  => x0 | x1
 
   def apply(s0: String, s1: String): String = Vector(s0, s1).sorted.mkString("(", s" $this ", ")")
+end Op
 
 object Op:
   def unapply(s: String): Option[Op] = Some(Op.valueOf(s))
@@ -100,5 +102,5 @@ def parse(lines: Vector[String]): Machine =
     gatesStr.collectToMap:
       case s"$i0 ${Op(op)} $i1 -> $o" => o -> ((i0, i1), op, o),
     inputsStr.collectToMap:
-      case s"$input: ${L(value)}" => input -> value
+      case s"$input: ${L(value)}" => input -> value,
   )

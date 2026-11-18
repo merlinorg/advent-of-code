@@ -32,6 +32,7 @@ def solve2(vertices: Vector[Vec2]): Rect =
     .findFirst: rect =>
       pointsOfInterest(rect, quadrants).forall(isContained(_, quadrants, maxQuadrant))
     .shrink
+end solve2
 
 // This is very much more complex than needed for the given input, which can be
 // solved by looking for any edge that intersects with the rectangle interior.
@@ -89,6 +90,7 @@ def pointsOfInterest(rect: Rect, quadrants: Map[Vec2, Vector[Edge]]): Vector[Vec
     if y >= rect.tl.y && y <= rect.br.y
   yield (x, y)
   rect.corners ++ horizontals ++ verticals
+end pointsOfInterest
 
 // Expand the polygon edge vertices slightly so the even-odd rule works for this blocky world.
 def expandPolygon(vertices: Vector[Vec2]): Vector[Edge] =
@@ -144,7 +146,7 @@ extension (self: String) def parse: Vector[Vec2] = self.linesv.flatMap(Vec2.unap
   Svg(
     Vector(
       Polygon(actual.parse, stroke = "yellow"),
-      Polygon(rect.corners, fill = "green")
+      Polygon(rect.corners, fill = "green"),
     )
   ).writeTo("polygon.svg")
 
@@ -159,6 +161,7 @@ extension (self: String) def parse: Vector[Vec2] = self.linesv.flatMap(Vec2.unap
     Vector(
       Polygon(scaled, stroke = "yellow"),
       Polygon(expanded.map(_.head), stroke = "green"),
-      Polygon(rect.corners, fill = "#ff000080")
+      Polygon(rect.corners, fill = "#ff000080"),
     ) ++ interesting.map(Circle(_, 1.0, fill = "#0000ff80"))
   ).writeTo("polygon2.svg")
+end writeSvg2

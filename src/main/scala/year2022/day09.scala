@@ -15,7 +15,7 @@ import lib.{*, given}
 val sample: String = load("sample.txt")
 
 val sample2: String = load("sample2.txt")
-val actual: String = load("actual.txt")
+val actual: String  = load("actual.txt")
 
 def part1(input: String): Int =
   solve(input, 2)
@@ -36,6 +36,7 @@ def solve(input: String, length: Int): Int =
               else (t(0) + delta(0).sign, t(1) + delta(1).sign)
         (knots2.tail, visited + knots2.last)
   visited.size
+end solve
 
 extension (string: String)
   def parse: Iterator[Vec2] = string.linesIterator.flatMap:

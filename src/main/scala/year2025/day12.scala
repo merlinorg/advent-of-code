@@ -45,6 +45,7 @@ def canFit(presents: Vector[Vector[String]], x: Int, y: Int, counts: Vector[Int]
     case Some(set) =>
       println(set.toGrid.mkString("\n"))
       true
+end canFit
 
 extension (self: String)
   def parse: (Vector[Vector[String]], Vector[(Int, Int, Vector[Int])]) =

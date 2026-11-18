@@ -27,7 +27,7 @@ def solve(scanners: Vector[Vector[Vec3]]): (Vector[Vec3], Vector[Vec3]) =
   @tailrec def loop(
     zero: Vector[Vec3],
     rest: Vector[Vector[Vec3]],
-    shifts: Vector[Vec3]
+    shifts: Vector[Vec3],
   ): (Vector[Vec3], Vector[Vec3]) = rest match
     case head +: tail =>
       val solutions = for
@@ -45,6 +45,7 @@ def solve(scanners: Vector[Vector[Vec3]]): (Vector[Vec3], Vector[Vec3]) =
           loop((zero ++ fit).distinct, tail, shifts :+ shift)
     case _            => zero -> shifts
   loop(scanners.head, scanners.tail, Vector(Origin3D))
+end solve
 
 extension (self: String)
   def parse: Vector[Vector[Vec3]] =

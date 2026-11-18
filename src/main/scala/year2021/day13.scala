@@ -38,5 +38,5 @@ extension (self: String)
       ,
       _.collect:
         case s"fold along x=${I(x)}" => (x, 0)
-        case s"fold along y=${I(y)}" => (0, y)
+        case s"fold along y=${I(y)}" => (0, y),
     )

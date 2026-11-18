@@ -16,6 +16,7 @@ object io:
 
   inline given instance: SourceFile =
     ${ SourceFile.sourceFile_impl }
+end io
 
 private case class SourceFile(file: String):
   def path: String =

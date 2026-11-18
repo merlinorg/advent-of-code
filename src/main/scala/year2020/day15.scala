@@ -27,7 +27,7 @@ def solve(numbers: Vector[Int], iter: Int): Long =
           recent.get(next).cata(l => prior + (next -> l), prior),
           recent + (next -> loop),
           next,
-          1 + loop
+          1 + loop,
         )
-    .findMap: (_ ,_, previous, loop) =>
+    .findMap: (_, _, previous, loop) =>
       Option.when(loop == iter)(previous)

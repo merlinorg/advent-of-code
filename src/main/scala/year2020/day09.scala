@@ -30,6 +30,7 @@ def part2(input: String): Long =
     else if sum > invalid then loop(start + 1, finish, sum - numbers(start))
     else loop(start, finish + 1, sum + numbers(finish))
   loop(0, 0, 0)
+end part2
 
 def solve(numbers: Vector[Long]): Long =
   val window = if numbers.length == 20 then 5 else 25

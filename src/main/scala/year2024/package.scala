@@ -30,6 +30,7 @@ extension (self: Board)
   def split: (Board, Board) =
     val index = self.indexWhere(_.isEmpty)
     self.slice(0, index) -> self.slice(1 + index, self.length)
+end extension
 
 enum Dir(val dx: Long, val dy: Long):
   def cw: Dir             = Dir.fromOrdinal((ordinal + 2) % Dir.values.length)
@@ -49,6 +50,7 @@ enum Dir(val dx: Long, val dy: Long):
   case SW extends Dir(-1, 1)
   case W  extends Dir(-1, 0)
   case NW extends Dir(-1, -1)
+end Dir
 
 object Dir:
   val byName: Map[String, Dir] = Map("R" -> Dir.E, "D" -> Dir.S, "L" -> Dir.W, "U" -> Dir.N).withDefault(valueOf)
@@ -89,6 +91,7 @@ final case class Loc(x: Long, y: Long):
       Option.when(y != dst.y)(if dst.y < y then Dir.N else Dir.S)
 
   override def toString: String = s"$x,$y"
+end Loc
 
 given Ordering[Loc] = Ordering.by(Tuple.fromProductTyped)
 

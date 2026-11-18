@@ -32,6 +32,7 @@ def part2(input: String): Long =
             candidate % period == (period - offset) %% period
         next -> (totalPeriod * period)
     ._1
+end part2
 
 extension (self: String)
   def parse: (Long, Map[Int, Long]) =

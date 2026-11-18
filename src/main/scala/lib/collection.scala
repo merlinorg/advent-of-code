@@ -21,6 +21,7 @@ object collection:
     override def foldLeft[A, B](fa: F[A], z: B)(f: (B, A) => B): B = fa.foldLeft(z)(f)
 
     override def takeWhile[A](fa: F[A])(p: A => Boolean): F[A] = fa.takeWhile(p).asInstanceOf[F[A]]
+  end given
 //
 //  given Collection[Iterator]:
 //    override def map[A, B](fa: Iterator[A])(f: A => B): Iterator[B] = fa.map(f)
@@ -39,7 +40,7 @@ object collection:
   // how to properly support String, Map
 
   extension [A](self: ParIterable[A])
-    def sumMap[B: Numeric](f: A => B): B = self.map(f).sum
+    def sumMap[B: Numeric](f: A => B): B     = self.map(f).sum
     def productMap[B: Numeric](f: A => B): B = self.map(f).product
 
   // TODO: split into foldable vs functor
@@ -99,7 +100,7 @@ object collection:
 
     def collectToSet[B](pf: PartialFunction[A, B]): Set[B] =
       F.foldLeft(self, Set.empty[B])((acc, a) => pf.lift(a).fold(acc)(acc + _))
-    
+
     def toBag: Map[A, Int] = F.foldLeft(self, Map.empty[A, Int]): (acc, v) =>
       acc.updatedWith(v)(o => Some(o.fold(1)(_ + 1)))
 
@@ -139,6 +140,8 @@ object collection:
     def strengthR[B](b: B): F[(A, B)] = F.map(self)(_ -> b)
 
     def as[B](b: => B): F[B] = F.map(self)(_ => b)
+  end extension
+end collection
 
 //    def head2: (A, A) = (self.head, self.tail.head)
 

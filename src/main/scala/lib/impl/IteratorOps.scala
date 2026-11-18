@@ -72,6 +72,7 @@ object IteratorOps:
         hdDefined = false
         hd
       else Iterator.empty.next()
+  end extension
 
   extension (self: Iterator.type)
     def iteropt[A](init: A)(f: A => Option[A]): Iterator[A] =
@@ -87,3 +88,5 @@ object IteratorOps:
 
     def repeat[A](values: Iterable[A]): Iterator[A] =
       Iterator.continually(values).flatten
+  end extension
+end IteratorOps

@@ -39,6 +39,7 @@ def part1(lines: Vector[String]): Long =
     run.isNum && runs.exists(r => !r.isNum && r.isAdjacent(run))
 
   parts.map(_.toInt).sum
+end part1
 
 def part2(lines: Vector[String]): Long =
   val runs = parse(lines)
@@ -50,3 +51,4 @@ def part2(lines: Vector[String]): Long =
   yield adj.map(_.toInt).product
 
   gears.sum
+end part2

@@ -73,6 +73,7 @@ extension (steps: Vector[Shuffle])
       case ((mul, add), Shuffle.DealWithIncrement(m)) => (mul * m.modInv, add * m.modInv)
       case ((mul, add), Shuffle.Cut(m))               => (mul, add + m)
       case ((mul, add), Shuffle.DealIntoNewStack)     => (-mul, M - 1 - add)
+end extension
 
 enum Shuffle:
   case DealIntoNewStack

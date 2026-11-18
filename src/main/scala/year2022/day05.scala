@@ -40,5 +40,5 @@ extension (string: String)
         head.map(_.padTo(max, ' ')).transpose.grouped(4).map(_(1).dropRight(1).dropWhile(_.isSpaceChar)).toVector
       ,
       _.collect:
-        case s"move ${I(a)} from ${I(b)} to ${I(c)}" => (a, b, c)
+        case s"move ${I(a)} from ${I(b)} to ${I(c)}" => (a, b, c),
     )

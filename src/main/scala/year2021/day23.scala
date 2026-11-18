@@ -35,7 +35,9 @@ def solve(input: String, bottom: Int): Long =
           (spend, dst) <- allMoves(char, loc, amphipods, bottom)
         yield (cost + spend) -> (amphipods - loc + (dst -> char))
         queue.enqueue(nexts*)
+  end while
   queue.head._1
+end solve
 
 def goodMove(cost: Long, amphipods: Amphipods, bottom: Int): Option[(Long, Amphipods)] =
   val good = amphipods.iterator.filter: (loc, char) =>
@@ -50,6 +52,7 @@ def goodMove(cost: Long, amphipods: Amphipods, bottom: Int): Option[(Long, Amphi
         val entry = (char.room, 1)
         val spend = ((loc |-| entry) + (entry |-| dst)) * char.cost
         (cost + spend) -> (amphipods - loc + (dst -> char))
+end goodMove
 
 def allMoves(char: Char, loc: Vec2, amphipods: Amphipods, bottom: Int): Seq[(Long, Vec2)] =
   if loc.y == 1 ||                                   // waiting in hall

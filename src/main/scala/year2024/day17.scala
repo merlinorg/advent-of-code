@@ -50,6 +50,7 @@ case class CPU(pc: Int, a: Long, b: Long, c: Long, program: Vector[Int], out: Ve
 
   private def combo(op: Long): Long =
     if op == 4 then a else if op == 5 then b else if op == 6 then c else op
+end CPU
 
 enum Instruction:
   case Adv, Bxl, Bst, Jnz, Bxc, Out, Bdv, Cdv

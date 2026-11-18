@@ -20,3 +20,5 @@ object map:
     def append[C](a: A, c: C)(using V: B =:= Vector[C]): Map[A, B] = self.updatedWith(a):
       case None    => Some(V.flip(Vector(c)))
       case Some(b) => Some(V.flip(V(b) :+ c))
+  end extension
+end map

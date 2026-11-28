@@ -34,7 +34,7 @@ object BFS:
             routes.get(loc).iterator.flatMap(_.strengthR(distance + 1))
       a -> distances.toMap
 
-  def floodfill[A](start: A, neighbourF: A => Vector[A]): Set[A] =
+  def floodfill[A](start: A, neighbourF: A => Iterable[A]): Set[A] =
     val visited = mutable.Set(start)
     Queue.unfoldU(start): current =>
       neighbourF(current).filter(visited.add)

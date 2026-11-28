@@ -4,7 +4,7 @@ package day17fpalt
 
 import lib.fp.{*, given}
 import lib.io.{*, given}
-import lib.legacy.{*, given}
+import lib.legacy.*
 import scala.collection.SortedSet
 
 @main def part1(): Unit =

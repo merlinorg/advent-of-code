@@ -36,6 +36,8 @@ object IteratorOps:
 
     def slidingPairs: Iterator[(A, A)] = self.sliding(2).map(a => a.head -> a.tail.head)
 
+    def lastOption(): Option[A] = Option.when(self.hasNext)(last())
+
     def last(): A =
       var result = self.next()
       while self.hasNext do result = self.next()

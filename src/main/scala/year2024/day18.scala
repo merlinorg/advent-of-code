@@ -4,7 +4,7 @@ package day18
 
 import lib.io.{*, given}
 import lib.impl.Parser.*
-import lib.legacy.{*, given}
+import lib.legacy.*
 import scala.collection.immutable.Queue
 
 @main def part1(): Unit =

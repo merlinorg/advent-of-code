@@ -4,7 +4,7 @@ package day21
 
 import lib.fp.{*, given}
 import lib.io.{*, given}
-import lib.legacy.{*, given}
+import lib.legacy.*
 import lib.memo.*
 
 import scala.collection.mutable

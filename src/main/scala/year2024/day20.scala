@@ -3,7 +3,7 @@ package year2024
 package day20
 
 import lib.io.{*, given}
-import lib.legacy.{*, given}
+import lib.legacy.*
 
 @main def part1(): Unit =
   println(part1(sample))

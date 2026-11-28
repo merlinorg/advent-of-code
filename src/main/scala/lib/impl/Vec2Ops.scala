@@ -26,6 +26,8 @@ object Vec2Ops:
     "WL<" -> West,
   ).flatMap((str, dir) => str.map(_ -> dir))
 
+  val Undir = Dir.filterNot(_._1.isUpper).map(_.swap)
+
   val CardinalDirections = Vector(North, East, South, West)
   val AllDirections      = Vector(North, NorthEast, East, SouthEast, South, SouthWest, West, NorthWest)
 

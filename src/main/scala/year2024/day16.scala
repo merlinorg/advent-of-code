@@ -3,7 +3,7 @@ package year2024
 package day16
 
 import lib.io.{*, given}
-import lib.legacy.{*, given}
+import lib.legacy.*
 import scala.collection.immutable.TreeMap
 
 @main def part1(): Unit =

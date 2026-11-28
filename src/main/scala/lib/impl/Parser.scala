@@ -15,13 +15,13 @@ object Parser:
     def unapply(string: String): Option[Vec2] = Dir.get(string(0))
 
   object I:
-    def unapply(string: String): Option[Int] = string.toIntOption
+    def unapply(string: String): Option[Int] = string.trim.toIntOption
 
   object IV:
     def unapply(string: String): Option[Vector[Int]] = Some(NumRE.findAllIn(string).map(_.toInt).toVector)
 
   object L:
-    def unapply(string: String): Option[Long] = string.toLongOption
+    def unapply(string: String): Option[Long] = string.trim.toLongOption
 
   object LV:
     def unapply(string: String): Option[Vector[Long]] = Some(NumRE.findAllIn(string).map(_.toLong).toVector)

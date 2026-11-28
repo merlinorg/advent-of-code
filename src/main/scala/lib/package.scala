@@ -4,6 +4,7 @@ import lib.impl.*
 
 package object lib:
   export BFS.{*, given}
+  export BinarySearch.*
   export BooleanOps.{*, given}
   export EitherOps.{*, given}
   export GridOps.{*, given}

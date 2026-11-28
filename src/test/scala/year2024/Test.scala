@@ -3,7 +3,6 @@ package year2024
 
 import org.scalatest.freespec.AnyFreeSpec
 import org.scalatest.matchers.should.Matchers
-import org.scalatest.tagobjects.Slow
 
 class Test extends AnyFreeSpec with Matchers:
   "2024" - {

@@ -1,7 +1,6 @@
 package org.merlin.aoc
 package lib.impl
 
-import IterableOps.*
 import Vec2Ops.*
 import lib.collection.*
 
@@ -27,9 +26,9 @@ object GridOps:
         x <- 0 until width
       yield x -> y
 
-    def gridIterator: Seq[((Int, Int), Char)] =
+    def gridIterator: Vector[((Int, Int), Char)] =
       for
-        y <- 0 until height
+        y <- (0 until height).toVector
         x <- 0 until width
       yield ((x, y), vector(y)(x))
 
@@ -65,6 +64,8 @@ object GridOps:
 
     def flipY: Vector[String] =
       vector.reverse
+    
+    def countC(char: Char): Int = gridChars.count(_ == char)
   end extension
 
   extension (self: Iterable[Vec2])

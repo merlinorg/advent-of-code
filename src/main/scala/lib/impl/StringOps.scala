@@ -6,6 +6,9 @@ import lib.impl.TupleOps.*
 
 object StringOps:
   extension (self: String)
+    def isC(index: Int, char: Char): Boolean =
+      self.get(index).contains(char)
+
     def tuple2: (String, String) =
       self.span(_ != ' ').rmap(_.stripLeading)
 

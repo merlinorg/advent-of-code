@@ -141,6 +141,11 @@ object collection:
 
     def as[B](b: => B): F[B] = F.map(self)(_ => b)
   end extension
+
+  extension [A](self: Option[A])
+    def ?:(aa: List[A]): List[A] = self match
+      case None    => aa
+      case Some(a) => a :: aa
 end collection
 
 //    def head2: (A, A) = (self.head, self.tail.head)

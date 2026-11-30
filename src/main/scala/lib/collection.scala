@@ -64,6 +64,10 @@ object collection:
         val b = f(a)
         range.bimap(N.min(_, b), N.max(_, b))
 
+    def range(using N: Numeric[A], X: Extrema[A]): (A, A) =
+      F.foldLeft(self, (X.max, X.min)): (range, a) =>
+        range.bimap(N.min(_, a), N.max(_, a))
+
     def foldCollect[B](z: B)(pf: PartialFunction[(B, A), B]): B =
       F.foldLeft(self, z)((b, a) => pf.lift(b -> a).getOrElse(b))
 
@@ -121,6 +125,8 @@ object collection:
     def findFirst(p: A => Boolean): A = F.iterator(self).find(p).get
 
     def findMap[B](f: A => Option[B]): B = F.iterator(self).flatMap(f).next()
+
+    def findCollect[B](f: PartialFunction[A, B]): B = F.iterator(self).collect(f).next()
 
     def findMapOpt[B](f: A => Option[B]): Option[B] = F.iterator(self).flatMap(f).nextOption()
 

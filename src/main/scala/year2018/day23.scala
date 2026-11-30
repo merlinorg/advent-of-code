@@ -26,7 +26,7 @@ end part1
 
 def part2(input: String): Long =
   val bots       = input.parse
-  val (min, max) = bots.map(_._1).flatMap(_.toSet).rangeMap(identity)
+  val (min, max) = bots.map(_._1).flatMap(_.toSet).range
   val size       = 2 << (Math.log(max - min) / Math.log(2)).toInt
   PriorityQueue.unfold[Box, Int](((min, min, min), size, bots.size)): (pos, size, _) =>
     Either.when(size == 1)(pos |-| Origin3D):

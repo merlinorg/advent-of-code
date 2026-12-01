@@ -15,7 +15,7 @@ val sample: String = load("sample.txt")
 val actual: String = load("actual.txt")
 
 def part1(input: String): Long =
-  input.linesv.map(_.toLong).toBag.toVector.sortBy(x => -x._2).take(3).map(_._1).product
+  input.linesv.map(_.toLong).toBag.toVector.sortBy(_._2).takeRight(3).map(_._1).product
 
 def part2(input: String): Long =
-  input.linesv.map(_.toLong).toBag.toVector.sortBy(x => x._2).take(3).map(_._1).product
+  input.linesv.map(_.toLong).toBag.toVector.sortBy(_._2).take(3).map(_._1).product

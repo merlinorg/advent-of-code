@@ -6,6 +6,8 @@
 
 A Scala 3 winter miracle!
 
+<img src="wordcloud.svg" alt="a word cloud" width="100%" />
+
 https://adventofcode.com/
 
 ## Run it with SBT
@@ -26,3 +28,8 @@ sbt:aoc> Jmh/run -i 3 -wi 3 -f1 -t1 -tu ms -bm avgt .*11.*
 ```
 
 Input files in this repo are encrypted with [git-crypt](https://www.agwa.name/projects/git-crypt/) so, you know, use your own.
+
+
+----
+
+[Word Cloud](https://www.jasondavies.com/wordcloud/)

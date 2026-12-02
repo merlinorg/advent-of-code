@@ -7,6 +7,10 @@ object map:
       case None     => Some(b)
       case Some(b2) => Some(N.plus(b2, b))
 
+    def minus(a: A)(using N: Numeric[B]): Map[A, B] = self.updatedWith(a):
+      case None    => None
+      case Some(b) => Some(N.minus(b, N.one)).filterNot(_ == N.zero)
+
     def union[C](a: A, c: C)(using S: B =:= Set[C]): Map[A, B] = self.updatedWith(a):
       case None    => Some(S.flip(Set(c)))
       case Some(b) => Some(S.flip(S(b) + c))

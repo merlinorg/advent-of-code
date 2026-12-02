@@ -15,30 +15,27 @@ val sample: String = load("sample.txt")
 val actual: String = load("actual.txt")
 
 def part1(input: String): String =
-  val p = input.parse
-  p.keys
+  val map = input.parse
+  map.keys
     .findFirst: s =>
-      !p.values.exists(v => v._2(s))
+      !map.values.exists(v => v._2(s))
 end part1
 
 def part2(input: String): Long =
-  val p                      = input.parse
-  def weight(s: String): Int =
-    val (w, set) = p(s)
-    w + set.sumMap(weight)
-  val siblings               = p.values
-    .flatMap: (_, set) =>
-      set.fproduct(set - _)
+  val map                    = input.parse
+  def weight(s: String): Int = map(s).fold(_ + _.sumMap(weight))
+  val siblings               = map.values
+    .flatMap: (_, sibs) =>
+      sibs.fproduct(sibs - _)
     .toMap
-  p.findMap:
-    case (s, (w, childs)) =>
-      siblings
-        .get(s)
-        .flatMap: sibs =>
-          val sibWeights   = sibs.map(weight)
-          val childWeights = childs.map(weight)
-          Option.when(childWeights.size == 1 && sibWeights.size == 1 && !sibWeights(w)):
-            sibWeights.head - childWeights.head * childs.size
+  map.findMap:
+    case (self, (_, children)) =>
+      for
+        sibs        <- siblings.get(self)
+        sibWeights   = sibs.map(weight)
+        childWeights = children.map(weight)
+        if childWeights.size == 1 && sibWeights.size == 1 && !sibWeights(weight(self))
+      yield sibWeights.head - childWeights.head * children.size
 end part2
 
 extension (self: String)

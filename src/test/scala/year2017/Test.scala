@@ -106,5 +106,55 @@ class Test extends AnyFreeSpec with Matchers:
         "actual" in (day10.part2(day10.actual) shouldBe "e0387e2ad112b7c2ef344e44885fe4d8")
       }
     }
+    "day 11" - {
+      "part 1" - {
+        "sample" in (day11.part1(day11.sample) shouldBe 3)
+        "actual" in (day11.part1(day11.actual) shouldBe 805)
+      }
+      "part 2" - {
+        "sample" in (day11.part2(day11.sample) shouldBe 3)
+        "actual" in (day11.part2(day11.actual) shouldBe 1535)
+      }
+    }
+    "day 12" - {
+      "part 1" - {
+        "sample" in (day12.part1(day12.sample) shouldBe 6)
+        "actual" in (day12.part1(day12.actual) shouldBe 152)
+      }
+      "part 2" - {
+        "sample" in (day12.part2(day12.sample) shouldBe 2)
+        "actual" in (day12.part2(day12.actual) shouldBe 186)
+      }
+    }
+    "day 13" - {
+      "part 1" - {
+        "sample" in (day13.part1(day13.sample) shouldBe 24)
+        "actual" in (day13.part1(day13.actual) shouldBe 2604)
+      }
+      "part 2" - {
+        "sample" in (day13.part2(day13.sample) shouldBe 10)
+        "actual" in (day13.part2(day13.actual) shouldBe 3941460)
+      }
+    }
+    "day 14" - {
+      "part 1" - {
+        "sample" in (day14.part1(day14.sample) shouldBe 8108)
+        "actual" in (day14.part1(day14.actual) shouldBe 8214)
+      }
+      "part 2" - {
+        "sample" in (day14.part2(day14.sample) shouldBe 1242)
+        "actual" in (day14.part2(day14.actual) shouldBe 1093)
+      }
+    }
+    "day 15" - {
+      "part 1" - {
+        "sample" in (day15.part1(day15.sample) shouldBe 588)
+        "actual" in (day15.part1(day15.actual) shouldBe 573)
+      }
+      "part 2" - {
+        "sample" in (day15.part2(day15.sample) shouldBe 309)
+        "actual" in (day15.part2(day15.actual) shouldBe 294)
+      }
+    }
   }
 end Test

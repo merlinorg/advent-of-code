@@ -37,11 +37,12 @@ jobs:
     - name: Run tests
       # We excluded "CPU" tests which require more memory than is available
       # Now we exclude all slow tests because time...
-      run: sbt 'testOnly -- -l "org.scalatest.tags.Slow"'
+      # sbt 2 runs nothing for testOnly without a test pattern, so pass `*`
+      run: sbt 'testOnly * -- -l "org.scalatest.tags.Slow"'
 
     - name: Publish test results
       uses: EnricoMi/publish-unit-test-result-action@v2
       if: always()
       with:
         files: |
-          target/test-reports/*.xml
+          target/**/test-reports/*.xml

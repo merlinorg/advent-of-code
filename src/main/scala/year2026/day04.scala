@@ -20,8 +20,13 @@ def part1(input: String): Long =
 def part2(input: String): Long =
   instructions(input.filter(_ != '\n'))
 
+def part2Alt(input: String): Long =
+  instructions(input.filter(_ != '\n'))
+
 def instructions(code: String): Int =
-  (1 to code.length).findFirst: len =>
+  (1 to code.length).first: len =>
     (0 until len).forall: i =>
-      val chars = (i until code.length by len).map(code).toSet
-      chars.size == 1 || chars.size == 2 && chars('?')
+      ((i until code.length by len).map(code).toSet - '?').size <= 1
+
+def instructionsAlt(code: String): Int =
+  (1 until code.length).first(i => code.grouped(i).toVector.map(_.padTo(i, '?')).transpose.map(_.toSet - '?').forall(_.size <= 1))

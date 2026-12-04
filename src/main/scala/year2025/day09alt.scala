@@ -29,7 +29,7 @@ def solve2(vertices: Vector[Vec2]): Rect =
   scaled.allPairs
     .map(Rect.apply)
     .sortBy(r => -r.area)
-    .findFirst: rect =>
+    .first: rect =>
       pointsOfInterest(rect, quadrants).forall(isContained(_, quadrants, maxQuadrant))
     .shrink
 end solve2

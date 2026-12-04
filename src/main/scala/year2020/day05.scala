@@ -19,7 +19,7 @@ def part1(input: String): Long =
 
 def part2(input: String): Long =
   val seats = input.parse.toSet
-  (seats.min to seats.max).findFirst: s =>
+  (seats.min to seats.max).first: s =>
     seats(s - 1) && seats(s + 1) && !seats(s)
 
 extension (self: String)

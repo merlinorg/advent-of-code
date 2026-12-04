@@ -17,7 +17,7 @@ val actual: String = load("actual.txt")
 def part1(input: String): String =
   val map = input.parse
   map.keys
-    .findFirst: s =>
+    .first: s =>
       !map.values.exists(v => v._2(s))
 end part1
 

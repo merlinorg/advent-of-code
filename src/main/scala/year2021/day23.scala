@@ -48,7 +48,7 @@ def goodMove(cost: Long, amphipods: Amphipods, bottom: Int): Option[(Long, Amphi
   Option.when(good.nonEmpty):
     good.foldLeft(cost -> amphipods):
       case ((cost, amphipods), (loc, char)) =>
-        val dst   = (char.room, (bottom to 2 by -1).findFirst(y => !amphipods.contains(char.room, y)))
+        val dst   = (char.room, (bottom to 2 by -1).first(y => !amphipods.contains(char.room, y)))
         val entry = (char.room, 1)
         val spend = ((loc |-| entry) + (entry |-| dst)) * char.cost
         (cost + spend) -> (amphipods - loc + (dst -> char))

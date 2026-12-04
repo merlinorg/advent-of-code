@@ -234,5 +234,25 @@ class Test extends AnyFreeSpec with Matchers:
         "actual" in (day23.part2(day23.actual) shouldBe 907)
       }
     }
+    "day 24" - {
+      "part 1" - {
+        "sample" in (day24.part1(day24.sample) shouldBe 31)
+        "actual" in (day24.part1(day24.actual) shouldBe 1695)
+      }
+      "part 2" - {
+        "sample" in (day24.part2(day24.sample) shouldBe 19)
+        "actual" in (day24.part2(day24.actual) shouldBe 1673)
+      }
+      "part 2 alt" - {
+        "sample" in (day24.part2Alt(day24.sample) shouldBe 19)
+        "actual" in (day24.part2Alt(day24.actual) shouldBe 1673)
+      }
+    }
+    "day 25" - {
+      "part 1" - {
+        "sample" in (day25.part1(day25.sample) shouldBe 3)
+        "actual" in (day25.part1(day25.actual) shouldBe 4387)
+      }
+    }
   }
 end Test

@@ -50,6 +50,8 @@ object VectorOps:
 
     def *(n: Int): Vector[A] = (0 until n).flatMap(_ => self).toVector
 
+    def -(a: A) = self.filter(_ != a)
+
     def getOrElse(i: Int, a: => A): A =
       if i >= 0 && i < self.size then self(i) else a
   end extension

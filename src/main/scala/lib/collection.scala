@@ -122,7 +122,7 @@ object collection:
 
     def fornone(p: A => Boolean): Boolean = F.iterator(self).forall(a => !p(a))
 
-    def findFirst(p: A => Boolean): A = F.iterator(self).find(p).get
+    def first(p: A => Boolean): A = F.iterator(self).find(p).get
 
     def findMap[B](f: A => Option[B]): B = F.iterator(self).flatMap(f).next()
 

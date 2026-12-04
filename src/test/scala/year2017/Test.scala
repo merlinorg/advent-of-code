@@ -166,5 +166,73 @@ class Test extends AnyFreeSpec with Matchers:
         "actual" in (day16.part2(day16.actual) shouldBe "fbmcgdnjakpioelh")
       }
     }
+    "day 17" - {
+      "part 1" - {
+        "sample" in (day17.part1(day17.sample) shouldBe 638)
+        "actual" in (day17.part1(day17.actual) shouldBe 1244)
+      }
+      "part 2" - {
+        "sample" in (day17.part2(day17.sample) shouldBe 1222153)
+        "actual" in (day17.part2(day17.actual) shouldBe 11162912)
+      }
+    }
+    "day 18" - {
+      "part 1" - {
+        "sample" in (day18.part1(day18.sample1) shouldBe 4)
+        "actual" in (day18.part1(day18.actual) shouldBe 2951)
+      }
+      "part 2" - {
+        "sample" in (day18.part2(day18.sample2) shouldBe 3)
+        "actual" in (day18.part2(day18.actual) shouldBe 7366)
+      }
+    }
+    "day 19" - {
+      "part 1" - {
+        "sample" in (day19.part1(day19.sample) shouldBe "ABCDEF")
+        "actual" in (day19.part1(day19.actual) shouldBe "VTWBPYAQFU")
+      }
+      "part 2" - {
+        "sample" in (day19.part2(day19.sample) shouldBe 38)
+        "actual" in (day19.part2(day19.actual) shouldBe 17358)
+      }
+    }
+    "day 20" - {
+      "part 1" - {
+        "sample" in (day20.part1(day20.sample1) shouldBe 0)
+        "actual" in (day20.part1(day20.actual) shouldBe 91)
+      }
+      "part 2" - {
+        "sample" in (day20.part2(day20.sample2) shouldBe 4)
+        "actual" in (day20.part2(day20.actual) shouldBe 567)
+      }
+    }
+    "day 21" - {
+      "part 1" - {
+        "sample" in (day21.part1(day21.sample) shouldBe 12)
+        "actual" in (day21.part1(day21.actual) shouldBe 110)
+      }
+      "part 2" - {
+        "sample" in (day21.part2(day21.sample) shouldBe 12)
+        "actual" in (day21.part2(day21.actual) shouldBe 1277716)
+      }
+    }
+    "day 22" - {
+      "part 1" - {
+        "sample" in (day22.part1(day22.sample) shouldBe 5587)
+        "actual" in (day22.part1(day22.actual) shouldBe 5176)
+      }
+      "part 2" - {
+        "sample" in (day22.part2(day22.sample) shouldBe 2511944)
+        "actual" in (day22.part2(day22.actual) shouldBe 2512017)
+      }
+    }
+    "day 23" - {
+      "part 1" - {
+        "actual" in (day23.part1(day23.actual) shouldBe 5929)
+      }
+      "part 2" - {
+        "actual" in (day23.part2(day23.actual) shouldBe 907)
+      }
+    }
   }
 end Test

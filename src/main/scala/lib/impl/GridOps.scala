@@ -11,6 +11,7 @@ object GridOps:
     def area: Int                            = width * height
     def dimensions: (Int, Int)               = (width, height)
     def southEast: Vec2                      = (width - 1, height - 1)
+    def center: Vec2                         = (width / 2, height / 2)
     def apply(xy: (Int, Int)): Char          = vector(xy._2)(xy._1)
     def get(xy: (Int, Int)): Option[Char]    = Option.when(xy >=< dimensions)(apply(xy))
     def is(xy: (Int, Int), c: Char): Boolean = (xy >=< dimensions) && (apply(xy) == c)
@@ -64,7 +65,7 @@ object GridOps:
 
     def flipY: Vector[String] =
       vector.reverse
-    
+
     def countC(char: Char): Int = gridChars.count(_ == char)
   end extension
 

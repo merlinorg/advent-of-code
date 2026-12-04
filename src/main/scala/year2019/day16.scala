@@ -21,7 +21,7 @@ def part1(input: String): Long =
     .iterate(input.toVector.map(_.asDigit)): digits =>
       digits.indices.toVector.map: index =>
         pattern(index).zip(digits).sumMap(_ * _).abs % 10
-    .nth(100, _.take(8).foldLeft(0L)(_ * 10 + _))
+    .nthMap(100)(_.take(8).foldLeft(0L)(_ * 10 + _))
 
 // The offset drops the first half of the list and the second half
 // of the list follows a trivial pattern
@@ -31,7 +31,7 @@ def part2(input: String): Long =
   Iterator
     .iterate(digits.drop(offset)): digits =>
       digits.scanRight(0)(_ + _).dropRight(1).map(_ % 10)
-    .nth(100, _.take(8).foldLeft(0)(_ * 10 + _))
+    .nthMap(100)(_.take(8).foldLeft(0)(_ * 10 + _))
 
 def pattern(i: Int): Iterator[Int] =
   Iterator.repeat(Seq(0, 1, 0, -1)).flatMap(Iterator.fill(i + 1)).drop(1)

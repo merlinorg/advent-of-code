@@ -42,7 +42,7 @@ def part2(input: String): Long =
           val count = bug.hyperNeighbours.count(bugs)
           !bugs(bug) && (count == 1 || count == 2)
       bugs.filter(bug => bug.hyperNeighbours.count(bugs) == 1) ++ newBugs
-    .nth(if input == sample then 10 else 200, _.size)
+    .nthMap(if input == sample then 10 else 200)(_.size)
 end part2
 
 extension (self: Vec3)

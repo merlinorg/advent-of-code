@@ -47,7 +47,7 @@ object IteratorOps:
 
     def nth(n: Int): A = self.drop(n).next()
 
-    def nth[B](n: Int, f: A => B): B = f(nth(n))
+    def nthMap[B](n: Int)(f: A => B): B = f(nth(n))
 
     def countUntil(p: A => Boolean): Long =
       var result = 0L

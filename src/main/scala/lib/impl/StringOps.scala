@@ -29,6 +29,8 @@ object StringOps:
 
     def commaSeparated: Vector[String] = self.split(',').toVector
 
+    def spaceSeparated: Vector[String] = self.split(' ').toVector
+
     def parseBinary: Int = Integer.parseInt(self, 2)
 
     def startsWith(c: Char): Boolean = self.nonEmpty && self.head == c

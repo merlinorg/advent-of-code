@@ -16,17 +16,23 @@ val sample: String = load("sample.txt")
 val actual: String = load("actual.txt")
 
 def part1(input: String): Long =
-  val keys = input.parse
+  val buttons = input.parse
   Iterator
     .iterate(Set(0L)): values =>
-      values.flatMap(x => keys.map(_.apply(x)))
+      values.flatMap(x => buttons.map(_.apply(x)))
     .nthMap(3)(_.sum)
-end part1
 
 def part2(input: String): Long =
-  val keys = input.parse
-  floodfill(0L, sum => keys.map(_.apply(sum)).filter(_ < 10000)).sum
-end part2
+  val buttons = input.parse
+  floodfill(0L, sum => buttons.map(_.apply(sum)).filter(_ < 10000)).sum
+
+def part2Alt(input: String): Long =
+  val buttons = input.parse
+  Iterator
+    .iterate(Set(0L)): values =>
+      values ++ values.flatMap(x => buttons.map(_.apply(x))).filter(_ < 10000)
+    .findPair: (s0, s1) =>
+      Option.when(s0.size == s1.size)(s0.sum)
 
 enum Op:
   case Dig(a: Int)

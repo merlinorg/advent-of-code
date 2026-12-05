@@ -36,8 +36,7 @@ def part2(input: String): Long =
         .toSet
       val min  = next.min
       (gen + 1, base + min, next.map(_ - min))
-    .slidingPairs
-    .findMap:
+    .findPair:
       case ((gen, base0, live0), (_, base1, live1)) =>
         Option.when(live0 == live1):
           val base = base0 + (50_000_000_000L - gen) * (base1 - base0)

@@ -39,8 +39,7 @@ def part2(input: String): Long =
   Iterator
     .iterate((0, 1).map1(p => Computer(0, Map('p' -> p), Vector.empty, 0))): (p0, p1) =>
       exec2.tupled(exec2(p0, p1).swap).swap
-    .slidingPairs
-    .findMap: (p01, p23) =>
+    .findPair: (p01, p23) =>
       Option.when(p01 == p23)(p01._2.sent)
 end part2
 

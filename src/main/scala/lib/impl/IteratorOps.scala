@@ -25,6 +25,9 @@ object IteratorOps:
 
     def findCollect[B](f: PartialFunction[A, B]): B = findMap(f.lift)
 
+    def findPair[B](f: (A, A) => Option[B]): B =
+      self.sliding(2).flatMap(s => f(s(0), s(1))).next()
+
     def foldCollect[B](z: B)(pf: PartialFunction[(B, A), B]): B =
       self.foldLeft(z)((b, a) => pf.lift(b -> a).getOrElse(b))
 

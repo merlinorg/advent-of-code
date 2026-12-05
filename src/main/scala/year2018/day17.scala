@@ -49,8 +49,7 @@ def solve(world: Map[Vec2, Char]): (world: Map[Vec2, Char], flow: Set[Vec2]) =
           else (tail, world ++ (left to right).toVector.strengthR('~'), flow)
         end if
     .filter(_._1.isEmpty)
-    .slidingPairs
-    .findMap:
+    .findPair:
       case ((_, w0, f0), (_, w1, f1)) =>
         Option.when(w0 == w1 && f0 == f1)(w1, f1)
 end solve

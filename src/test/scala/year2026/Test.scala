@@ -59,6 +59,10 @@ class Test extends AnyFreeSpec with Matchers:
         "sample" in (day05.part2(day05.sample) shouldBe 35332647)
         "actual" in (day05.part2(day05.actual) shouldBe 40752998)
       }
+      "part 2 alt" - {
+        "sample" in (day05.part2Alt(day05.sample) shouldBe 35332647)
+        "actual" in (day05.part2Alt(day05.actual) shouldBe 40752998)
+      }
     }
   }
 end Test

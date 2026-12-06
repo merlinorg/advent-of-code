@@ -31,20 +31,14 @@ def part2(input: String): Vec2 =
   Queue.unfold((start, start.swap)): (idMap, locMap) =>
     Either.when((correct.keySet + target).forall(idMap.contains))(idMap(target)):
       // Options exist to sort by min distance to desired locations but performance is fine
-      val (id, loc)   = idMap
-        .first: (key, loc) =>
-          graph(key).size != loc.neighbours.count(locMap.contains)
-      val connections = graph(id).filterNot(idMap.contains)
-      val adjacent    = loc.neighbours.filterNot(locMap.contains)
-      connections
-        .foldLeft(Vector((adjacent, idMap, locMap))): (acc, id2) =>
-          for
-            (remaining, idMap, locMap) <- acc
-            loc2                       <- remaining
-            if correct.isIf(id2, loc2) && graph(id2).forall: id3 =>
-              idMap.get(id3).forall(loc2.neighbours.contains)
-          yield (remaining - loc2, idMap + (id2 -> loc2), locMap + (loc2 -> id2))
-        .map(_.tail)
+      val (id, loc) = idMap.first: (id, loc) =>
+        graph(id).size != loc.neighbours.count(locMap.contains)
+      for
+        id2  <- graph(id).filterNot(idMap.contains).take(1)
+        loc2 <- loc.neighbours.filterNot(locMap.contains)
+        if correct.isIf(id2, loc2) && graph(id2).forall: id3 =>
+          idMap.get(id3).forall(loc2.neighbours.contains)
+      yield (idMap + (id2 -> loc2), locMap + (loc2 -> id2))
 end part2
 
 extension (self: String)

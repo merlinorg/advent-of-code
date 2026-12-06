@@ -22,9 +22,11 @@ def part1(input: String): Int =
 
   Iterator
     .unfold(graph.keySet): points =>
-      points.iterator.nextOption().map: v =>
-        val constellation = floodfill(v, graph)
-        (constellation, points -- constellation)
+      points.iterator
+        .nextOption()
+        .map: v =>
+          val constellation = floodfill(v, graph)
+          (constellation, points -- constellation)
     .size
 end part1
 

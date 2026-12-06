@@ -32,8 +32,8 @@ object Vec3Ops:
     def <->(other: Vec3): Long       = (other.x - x) ** 2 + (other.y - y) ** 2 + (other.z - z) ** 2
     infix def min(other: Vec3): Vec3 = append(other, _ min _)
     infix def max(other: Vec3): Vec3 = append(other, _ max _)
-    def *(s: Int): Vec3 = (x * s, y * s, z * s)
-    def /(s: Int): Vec3 = (x / s, y / s, z / s)
+    def *(s: Int): Vec3              = (x * s, y * s, z * s)
+    def /(s: Int): Vec3              = (x / s, y / s, z / s)
 
     def neighbours: Vector[Vec3] = CardinalDirections3D.map(vec + _)
 

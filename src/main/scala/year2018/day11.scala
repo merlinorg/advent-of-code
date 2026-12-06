@@ -16,9 +16,9 @@ val sample: String = load("sample.txt")
 val actual: String = load("actual.txt")
 
 def part1(input: String): String =
-  val serial                   = input.toInt
+  val serial = input.toInt
 
-  def power(p: Vec2): Int      =
+  def power(p: Vec2): Int =
     val value = ((p.x + 10L) * p.y + serial) * (p.x + 10)
     ((value / 100) % 10 - 5).toInt
 
@@ -38,7 +38,7 @@ def part1(input: String): String =
 end part1
 
 def part2(input: String): String =
-  val serial              = input.toInt
+  val serial = input.toInt
 
   def power(p: Vec2): Int =
     val value = ((p.x + 10L) * p.y + serial) * (p.x + 10)

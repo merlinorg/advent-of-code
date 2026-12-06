@@ -24,5 +24,9 @@ object map:
     def append[C](a: A, c: C)(using V: B =:= Vector[C]): Map[A, B] = self.updatedWith(a):
       case None    => Some(V.flip(Vector(c)))
       case Some(b) => Some(V.flip(V(b) :+ c))
+
+    def swap: Map[B, A] = self.map(_.swap)
+
+    def isIf(a: A, b: B): Boolean = self.get(a).forall(_ == b)
   end extension
 end map

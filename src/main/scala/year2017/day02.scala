@@ -13,7 +13,7 @@ import lib.{*, given}
 
 val sample1: String = load("sample1.txt")
 val sample2: String = load("sample2.txt")
-val actual: String = load("actual.txt")
+val actual: String  = load("actual.txt")
 
 def part1(input: String): Long =
   input.linesv

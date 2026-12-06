@@ -29,4 +29,6 @@ def instructions(code: String): Int =
       ((i until code.length by len).map(code).toSet - '?').size <= 1
 
 def instructionsAlt(code: String): Int =
-  (1 until code.length).first(i => code.grouped(i).toVector.map(_.padTo(i, '?')).transpose.map(_.toSet - '?').forall(_.size <= 1))
+  (1 until code.length).first(i =>
+    code.grouped(i).toVector.map(_.padTo(i, '?')).transpose.map(_.toSet - '?').forall(_.size <= 1)
+  )

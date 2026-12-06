@@ -22,8 +22,8 @@ def part1(input: String): Long =
 end part1
 
 def part2(input: String): Long =
-  val (samples, program)                                                                  = input.parse
-  val opMap                                                                         = samples.foldLeft((0 until 16).mapToC((0 until 16).toSet)):
+  val (samples, program)                                                          = input.parse
+  val opMap                                                                       = samples.foldLeft((0 until 16).mapToC((0 until 16).toSet)):
     case (opMap, (before, stmt, after)) =>
       Op.values.zipWithIndex.foldLeft(opMap):
         case (opMap, (op, index)) =>
@@ -37,7 +37,7 @@ def part2(input: String): Long =
           val rest = opMap.view.mapValues(_ - code).toMap - op
           loop(rest, result + (code -> Op.values(op)))
 
-  val ops = loop(opMap, Map.empty).get
+  val ops    = loop(opMap, Map.empty).get
   val result = program.foldLeft(Vector(0, 0, 0, 0)): (registers, stmt) =>
     ops(stmt(0)).apply(stmt(1), stmt(2), stmt(3))(registers)
 

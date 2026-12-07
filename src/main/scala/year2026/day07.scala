@@ -30,12 +30,12 @@ def part2(input: String): Vec2 =
 
 extension (self: Vector[(String, Location)])
   def location(s: String): Vec2 =
-    val equations = self.map:
+    val constraints = self.map:
       case (a, Absolute(v))    => Map(a -> 1.0, _X -> v.x.toDouble, _Y -> v.y.toDouble)
       case (a, Relative(v, b)) => Map(a -> 1.0, b -> -1.0, _X -> v.x.toDouble, _Y -> v.y.toDouble)
       case (a, Between(b, c))  => Map(a -> 2.0, b -> -1.0, c -> -1.0, _X -> 0.0, _Y -> 0.0)
-    val matrix    = equations.foldLeft(Map.empty[String, Row])(_.add(_))
-    if matrix(s).exists((a, b) => a != s && !a.startsWith("#") && b.abs > Epsilon) then throw Error("Unsolvable")
+    val matrix    = constraints.foldLeft(Map.empty[String, Row])(_.add(_))
+    if matrix(s).exists((a, b) => a != s && !a.startsWith("#") && b.abs >= Epsilon) then throw Error("Unsolvable")
     (matrix(s)(_X), matrix(s)(_Y)).map1(_.toInt)
 end extension
 
@@ -45,13 +45,13 @@ val Epsilon  = 1.0e-10
 val (_X, _Y) = ("#x", "#y")
 
 extension (self: Matrix)
-  def add(equation: Row): Matrix =
-    val row = self.foldLeft(equation)(_.eliminate.tupled(_))
+  def add(constraint: Row): Matrix =
+    val row = self.foldLeft(constraint)(_.eliminate.tupled(_))
     row
       .find((variable, value) => !variable.startsWith("#") && value.abs >= Epsilon)
-      .fold(self): (variable, value) =>
+      .fold(self): (pivot, value) =>
         val normalized = row.view.mapValues(_ / value).toMap
-        self.view.mapValues(_.eliminate(variable, normalized)).toMap + (variable -> normalized)
+        self.view.mapValues(_.eliminate(pivot, normalized)).toMap + (pivot -> normalized)
 
 extension (self: Row)
   def eliminate(variable: String, coefficients: Row): Row =

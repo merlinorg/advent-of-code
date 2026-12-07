@@ -11,6 +11,8 @@ import org.slf4j.LoggerFactory
 
 object mp:
   // so loud
+  System.setProperty("slf4j.internal.verbosity", "WARN") // SLF4J(I) provider message
+  System.setProperty("shut.up.ojAlgo", "true")           // ojAlgo hardware profile message
   LoggerFactory.getLogger(ROOT_LOGGER_NAME).asInstanceOf[Logger].setLevel(Level.WARN)
 
   def solveUsingModel(solverLib: SolverLib = oJSolver)(f: MPModel ?=> Unit): Long =

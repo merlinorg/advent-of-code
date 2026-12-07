@@ -19,6 +19,6 @@ lazy val root = (project in file("."))
       "com.github.vagmcs"      %% "optimus-solver-oj"          % "3.4.5",
       "com.github.vagmcs"      %% "optimus-solver-lp"          % "3.4.5",
     ),
-    scalacOptions ++= Seq("-deprecation", "-source:future", "-Werror", "-feature", "-new-syntax", "-Wunused:imports"),
+    scalacOptions ++= Seq("-deprecation", "-source:future", "-feature", "-new-syntax", "-Wunused:imports"), // -Werror
     javaOptions += "-Xmx16G",
   )

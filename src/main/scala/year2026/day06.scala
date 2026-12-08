@@ -31,6 +31,8 @@ def part2(input: String): Vec2 =
   Queue.unfold((start, start.swap)): (idMap, locMap) =>
     Either.when((correct.keySet + target).forall(idMap.contains))(idMap(target)):
       // Options exist to sort by min distance to desired locations but performance is fine
+      // and in fact one has to ponder whether if I just solved for spurs out to the three
+      // points, would I prematurely admit a false solution?
       val (id, loc) = idMap.first: (id, loc) =>
         graph(id).size != loc.neighbours.count(locMap.contains)
       for
@@ -42,9 +44,7 @@ def part2(input: String): Vec2 =
 end part2
 
 extension (self: String)
-  def parse: Map[Int, Vector[Int]] =
-    self.linesv
-      .flatMap:
-        case s"${I(head)}-${tail}" =>
-          tail.integers.strengthL(head) ++ tail.integers.strengthR(head)
-      .toMultimap
+  def parse: Map[Int, Set[Int]] =
+    self.linesv.collectAllToGraph:
+      case s"${I(head)}-${tail}" =>
+        tail.integers.strengthL(head) ++ tail.integers.strengthR(head)

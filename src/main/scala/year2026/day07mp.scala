@@ -55,5 +55,5 @@ extension (self: String)
 
 enum Location:
   case Absolute(loc: Vec2)
-  case Relative(delta: Vec2, from: String)
-  case Between(a: String, b: String)
+  case Relative(delta: Vec2, b: String)
+  case Between(b: String, c: String)

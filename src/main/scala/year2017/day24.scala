@@ -54,8 +54,5 @@ extension (self: Components)
 
 extension (self: String)
   def parse: Components =
-    self.linesv
-      .collect:
-        case s"${I(a)}/${I(b)}" => Vector((a -> b), (b -> a))
-      .flatten
-      .toMultimap
+    self.linesv.collectAllToMultimap:
+      case s"${I(a)}/${I(b)}" => Vector((a -> b), (b -> a))

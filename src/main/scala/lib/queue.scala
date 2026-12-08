@@ -16,7 +16,7 @@ object queue:
       override def next(): A        = self.dequeue()
 
   object Queue:
-    def unfoldOpt[A, B](a: A*)(f: A => Either[Seq[A], B]): Option[B] =
+    def unfoldOpt[A, B](a: A*)(f: A => Either[Iterable[A], B]): Option[B] =
       val queue  = mutable.Queue(a*)
       var result = Option.empty[B]
       while queue.nonEmpty && result.isEmpty do
@@ -25,7 +25,7 @@ object queue:
           case Left(a)  => queue.enqueueAll(a)
       result
 
-    def unfold[A, B](a: A*)(f: A => Either[Seq[A], B]): B = unfoldOpt(a*)(f).get
+    def unfold[A, B](a: A*)(f: A => Either[Iterable[A], B]): B = unfoldOpt(a*)(f).get
 
     def unfoldU[A](a: A)(f: A => Iterable[A]): Unit =
       val queue = mutable.Queue(a)

@@ -102,6 +102,22 @@ object collection:
               case None    => Some(Vector(c))
               case Some(v) => Some(v :+ c)
 
+    def collectAllToMultimap[B, C](pf: PartialFunction[A, Iterable[(B, C)]]): Map[B, Vector[C]] =
+      F.foldLeft(self, Map.empty[B, Vector[C]]): (acc, a) =>
+        pf.lift(a)
+          .fold(acc): bcs =>
+            bcs.foldLeft(acc):
+              case (acc, (b, c)) =>
+                acc.updatedWith(b):
+                  case None    => Some(Vector(c))
+                  case Some(v) => Some(v :+ c)
+
+    def collectToGraph[B, C](pf: PartialFunction[A, (B, C)]): Map[B, Set[C]] =
+      self.collectToMultimap(pf).view.mapValues(_.toSet).toMap
+
+    def collectAllToGraph[B, C](pf: PartialFunction[A, Iterable[(B, C)]]): Map[B, Set[C]] =
+      self.collectAllToMultimap(pf).view.mapValues(_.toSet).toMap
+
     def collectToSet[B](pf: PartialFunction[A, B]): Set[B] =
       F.foldLeft(self, Set.empty[B])((acc, a) => pf.lift(a).fold(acc)(acc + _))
 

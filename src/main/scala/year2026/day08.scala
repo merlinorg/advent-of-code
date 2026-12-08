@@ -30,10 +30,8 @@ def part2(input: String): String =
     .foldLeft(""): (acc, index) =>
       Iterator
         .iterate(index): index =>
-          (Math.sqrt((index - seed.length).toDouble * 2).toInt to Int.MaxValue).findMap: iter =>
-            val length = seed.length + (iter * (iter - 1L)) / 2
-            Option.when(length + iter >= index):
-              length + iter * 2 - index
+          val iter = Math.round(Math.sqrt((index - seed.length).toDouble * 2)).toLong
+          seed.length + (iter * (iter - 1)) / 2 + iter * 2 - index
         .findMap: index =>
           seed.get(index.toInt - 1).map(acc + _)
 end part2

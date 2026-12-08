@@ -13,6 +13,7 @@ import lib.{*, given}
 
 val sample: String = load("sample.txt")
 val actual: String = load("actual.txt")
+val extra: Long    = 100_000_000_000_000L
 
 def part1(input: String): String =
   val (seed, start, len) = input.parse
@@ -25,16 +26,14 @@ def part1(input: String): String =
 
 def part2(input: String): String =
   val (seed, start, len) = input.parse
-  val offset             = 100_000_000_000_000L
-  (start + offset until start + offset + len)
+  (start + extra until start + extra + len)
     .foldLeft(""): (acc, index) =>
       Iterator
         .iterate(index): index =>
           val iter = Math.round(Math.sqrt((index - seed.length).toDouble * 2)).toLong
-          seed.length + (iter * (iter - 1)) / 2 + iter * 2 - index
+          seed.length + (iter * (iter + 3)) / 2 - index
         .findMap: index =>
-          seed.get(index.toInt - 1).map(acc + _)
-end part2
+          seed.get(index.toInt - 1).map(acc.appended)
 
 extension (self: String)
   def parse: (String, Int, Int) =

@@ -6,16 +6,17 @@ import lib.collection.*
 
 object GridOps:
   extension (vector: Vector[String])
-    def width: Int                           = vector.head.length
-    def height: Int                          = vector.size
-    def area: Int                            = width * height
-    def dimensions: (Int, Int)               = (width, height)
-    def southEast: Vec2                      = (width - 1, height - 1)
-    def center: Vec2                         = (width / 2, height / 2)
-    def apply(xy: (Int, Int)): Char          = vector(xy._2)(xy._1)
-    def get(xy: (Int, Int)): Option[Char]    = Option.when(xy >=< dimensions)(apply(xy))
-    def is(xy: (Int, Int), c: Char): Boolean = (xy >=< dimensions) && (apply(xy) == c)
-    def gridChars: Seq[Char]                 =
+    def width: Int                                      = vector.head.length
+    def height: Int                                     = vector.size
+    def area: Int                                       = width * height
+    def dimensions: (Int, Int)                          = (width, height)
+    def southEast: Vec2                                 = (width - 1, height - 1)
+    def center: Vec2                                    = (width / 2, height / 2)
+    def apply(xy: (Int, Int)): Char                     = vector(xy._2)(xy._1)
+    def get(xy: (Int, Int)): Option[Char]               = Option.when(xy >=< dimensions)(apply(xy))
+    def is(xy: (Int, Int), c: Char): Boolean            = (xy >=< dimensions) && (apply(xy) == c)
+    def is(xy: (Int, Int), f: Char => Boolean): Boolean = (xy >=< dimensions) && f(apply(xy))
+    def gridChars: Seq[Char]                            =
       for
         y <- 0 until height
         x <- 0 until width

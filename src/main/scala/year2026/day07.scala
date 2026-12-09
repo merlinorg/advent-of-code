@@ -34,7 +34,7 @@ extension (self: Vector[(String, Location)])
       case (a, Absolute(v))    => Map(a -> 1.0, _X -> v.x.toDouble, _Y -> v.y.toDouble)
       case (a, Relative(v, b)) => Map(a -> 1.0, b -> -1.0, _X -> v.x.toDouble, _Y -> v.y.toDouble)
       case (a, Between(b, c))  => Map(a -> 2.0, b -> -1.0, c -> -1.0, _X -> 0.0, _Y -> 0.0)
-    val matrix    = constraints.foldLeft(Map.empty[String, Row])(_.add(_))
+    val matrix      = constraints.foldLeft(Map.empty[String, Row])(_.add(_))
     if matrix(s).exists((a, b) => a != s && !a.startsWith("#") && b.abs >= Epsilon) then throw Error("Unsolvable")
     (matrix(s)(_X), matrix(s)(_Y)).map1(_.toInt)
 end extension

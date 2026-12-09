@@ -18,12 +18,18 @@ object map:
     def union[C](ac: (A, C))(using S: B =:= Set[C]): Map[A, B] =
       self.union(ac(0), ac(1))
 
-    def unionAll[C](ac: Map[A, C])(using S: B =:= Set[C]): Map[A, B] =
+    def unionAll[C](ac: Iterable[(A, C)])(using S: B =:= Set[C]): Map[A, B] =
       ac.foldLeft(self)(_.union(_))
 
     def append[C](a: A, c: C)(using V: B =:= Vector[C]): Map[A, B] = self.updatedWith(a):
       case None    => Some(V.flip(Vector(c)))
       case Some(b) => Some(V.flip(V(b) :+ c))
+
+    def append[C](ac: (A, C))(using S: B =:= Vector[C]): Map[A, B] =
+      self.append(ac(0), ac(1))
+
+    def appendAll[C](ac: Iterable[(A, C)])(using S: B =:= Vector[C]): Map[A, B] =
+      ac.foldLeft(self)(_.append(_))
 
     def swap: Map[B, A] = self.map(_.swap)
 

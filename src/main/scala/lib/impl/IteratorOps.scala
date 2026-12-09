@@ -45,6 +45,9 @@ object IteratorOps:
       var result = self.next()
       while self.hasNext do result = self.next()
       result
+    
+    def steadyState(): A =
+      self.slidingPairs.findMap((a, b) => Option.when(a == b)(a))
 
     def last[B](f: A => B): B = f(last())
 

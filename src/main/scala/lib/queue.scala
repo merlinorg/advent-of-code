@@ -58,7 +58,7 @@ object queue:
   end Priority
 
   object PriorityQueue:
-    def unfold[A, B](a: A*)(using P: Priority[A])(f: A => Either[Seq[A], B]): B =
+    def unfold[A, B](a: A*)(using P: Priority[A])(f: A => Either[Iterable[A], B]): B =
       val queue  = mutable.PriorityQueue(a*)(using P.ordering)
       val seen   = mutable.Set.empty[Any]
       var result = Option.empty[B]
@@ -67,7 +67,7 @@ object queue:
         if P.dedup(a).forall(seen.add) then
           f(a) match
             case Right(b) => result = Some(b)
-            case Left(a)  => queue.enqueue(a*)
+            case Left(a)  => queue.enqueue(a.toSeq*)
       result.get
     end unfold
 

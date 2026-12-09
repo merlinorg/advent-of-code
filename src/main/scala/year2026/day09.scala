@@ -48,11 +48,10 @@ extension (self: Vector[String])
     val blanks      = loc.neighbours.filter(self.is(_, '.')).filterNot(forbidden)
     val connections = existingConnections(loc)
     Option(if connections.size == 2 then connections else connections ++ blanks).filter(_.size == 2)
-  end deduceConnection
 
   def existingConnections(loc: Vec2): Vector[Vec2] =
     loc.neighbours.filter: n =>
-      self.is(n, Traces.get(_).fold(false)(_.to.exists(n + _ == loc)))
+      self.is(n, c => Traces.get(c).fold(false)(_.to.exists(n + _ == loc)))
 
   def disjointRegions: Vector[Set[Vec2]] =
     self.gridIterator.foldLeft(Vector.empty[Set[Vec2]]):
@@ -64,11 +63,6 @@ extension (self: Vector[String])
     self.gridIterator.sumMap: (loc, char) =>
       Traces.get(char).fold(0L)(_.cost * (1 + loc.y + 1000 * loc.x))
 end extension
-
-extension (self: String)
-  def parse: Vector[Vector[Int]] =
-    self.linesv.map: lne =>
-      lne.integers
 
 val Traces: Map[Char, (cost: Long, to: Set[Vec2])] = Map(
   '|' -> (2L  -> Set(North, South)),

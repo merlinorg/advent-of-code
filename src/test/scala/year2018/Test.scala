@@ -230,6 +230,16 @@ class Test extends AnyFreeSpec with Matchers:
         "actual" taggedAs Slow in (day21.part2(day21.actual) shouldBe 12284643)
       }
     }
+    "day 22" - {
+      "part 1" - {
+        "sample" in (day22.part1(day22.sample) shouldBe 114)
+        "actual" in (day22.part1(day22.actual) shouldBe 10204)
+      }
+      "part 2" - {
+        "sample" in (day22.part2(day22.sample) shouldBe 45)
+        "actual" in (day22.part2(day22.actual) shouldBe 1004)
+      }
+    }
     "day 23" - {
       "part 1" - {
         "sample" in (day23.part1(day23.sample1) shouldBe 7)

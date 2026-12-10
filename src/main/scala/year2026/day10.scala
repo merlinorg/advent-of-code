@@ -3,7 +3,6 @@ package year2026.day10
 
 import lib.{*, given}
 import lib.queue.*
-import scala.collection.mutable
 
 @main def part1(): Unit =
   println(part1(sample))
@@ -18,42 +17,27 @@ val actual: String = load("actual.txt")
 
 def part1(input: String): Long =
   input.linesv.chunks.productMap: grid =>
-    grid
-      .gridIndices('@')
-      .sumMap: robot =>
-        shortestPath(
-          robot,
-          grid.is(_, 'S'),
-          _.neighbours.filterNot(grid.is(_, '#')),
-        ).get.size.toLong - 1
+    val shelterDistance = grid.shelterDistances
+    grid.gridIndices('@').sumMap(shelterDistance).toLong
 end part1
 
 def part2(input: String): Long =
   input.linesv.chunks.productMap: grid =>
-    val dist = Iterator
-      .iterate((grid.gridIndices('S'), 0, Map.empty[Vec2, Int])): (locs, steps, dist) =>
-        (
-          locs.cross(CardinalDirections).map(_ + _).filterNot(grid.is(_, '#')).toSet -- dist.keys,
-          steps + 1,
-          dist ++ locs.mapToC(steps),
-        )
-      .findMap: (locs, _, dists) =>
-        Option.when(locs.isEmpty)(dists)
-
-    given Priority[(Long, Set[Vec2])] = Priority.least: (steps, robots) =>
-      steps + robots.maxMap(dist)
-
-    // TODO: priority queue A*
-    val robots = grid.gridIndices('@')
-    val best   = mutable.Map(robots -> 0L)
-    PriorityQueue.unfold((0L, robots)): (steps, robots) =>
-      Either.when(robots.forall(grid.is(_, 'S')))(steps):
-        for
-          dir <- CardinalDirections
-          next = robots.map: robot =>
-                   if grid.is(robot + dir, '#') then robot else robot + dir
-          if best.get(next).forall(_ > steps + 1)
-        yield
-          best.update(next, steps + 1)
-          (steps + 1, next)
+    val shelterDistance              = grid.shelterDistances
+    given Priority[(Set[Vec2], Int)] = Priority.least(_.maxMap(shelterDistance) + _, _._1)
+    PriorityQueue.unfold((grid.gridIndices('@'), 0)): (robots, steps) =>
+      Either.when(robots.sumMap(shelterDistance) == 0)(steps.toLong):
+        CardinalDirections.map: dir =>
+          (grid.move(robots, dir), steps + 1)
 end part2
+
+extension (self: Vector[String])
+  def shelterDistances: Map[Vec2, Int] =
+    self
+      .gridIndices('S')
+      .foldLeft(Map.empty[Vec2, Int]): (acc, loc) =>
+        acc ++ floodfillDist(loc, loc => CardinalDirections.map(_ + loc).filterNot(self.is(_, '#')))
+
+  def move(robots: Set[Vec2], dir: Vec2): Set[Vec2] =
+    robots.map: robot =>
+      if self.is(robot + dir, '#') then robot else robot + dir

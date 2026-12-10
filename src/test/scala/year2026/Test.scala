@@ -121,5 +121,15 @@ class Test extends AnyFreeSpec with Matchers:
         "actual" in (day09.part2(day09.actual) shouldBe 8736555205L)
       }
     }
+    "day 10" - {
+      "part 1" - {
+        "sample" in (day10.part1(day10.sample) shouldBe 48384)
+        "actual" in (day10.part1(day10.actual) shouldBe 35880192000L)
+      }
+      "part 2" - {
+        "sample" in (day10.part2(day10.sample) shouldBe 11424)
+        "actual" in (day10.part2(day10.actual) shouldBe 866455425L)
+      }
+    }
   }
 end Test

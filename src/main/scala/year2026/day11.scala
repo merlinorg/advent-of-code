@@ -26,17 +26,16 @@ end part1
 def part2(input: String): Long =
   val intervals = input.parse.foldRight(List((2026L, 2026L))): (op, intervals) =>
     val inputs = intervals.flatMap: (min, max) =>
-      val interval0            = op.cond.map:
+      val ifFalse = op.cond.map:
         case Cond(true, b)  => (min.max(b), max)
         case Cond(false, b) => (min, max.min(b))
-      val (priorMin, priorMax) = op match
+      val input   = op match
         case Add(a, _) => (min - a, max - a)
         case Sub(a, _) => (a - max, a - min)
-      val interval1            = op.cond match
-        case Some(Cond(true, b))  => (priorMin, priorMax.min(b - 1L))
-        case Some(Cond(false, b)) => (priorMin.max(b + 1L), priorMax)
-        case None                 => (priorMin, priorMax)
-      (interval0 ?: List(interval1)).filter(_.range >= 1)
+      val ifTrue  = op.cond.fold(input):
+        case Cond(true, b)  => (input._1, input._2.min(b - 1L))
+        case Cond(false, b) => (input._1.max(b + 1L), input._2)
+      (ifFalse ?: List(ifTrue)).filter(_.range >= 1)
 
     inputs.sorted.foldLeft(List.empty[Interval]):
       case ((headMin, headMax) :: tail, (min, max)) if headMax >= min - 1 =>

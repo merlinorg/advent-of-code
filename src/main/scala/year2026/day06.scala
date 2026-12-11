@@ -28,7 +28,7 @@ def part2(input: String): Vec2 =
   val (start, correct, target) =
     if graph.size == 9 then (Map(1 -> (11, 20)), Map(2 -> (10, 22), 3 -> (12, 20)), 7)
     else (Map(1 -> (47, 30)), Map(2 -> (29, 59), 3 -> (56, 35)), 2026)
-  Queue.unfold((start, start.swap)): (idMap, locMap) =>
+  Queue.search((start, start.swap)): (idMap, locMap) =>
     Either.when((correct.keySet + target).forall(idMap.contains))(idMap(target)):
       // Options exist to sort by min distance to desired locations but performance is fine
       // and in fact one has to ponder whether if I just solved for spurs out to the three

@@ -35,7 +35,7 @@ end part2
 def navigate(input: String): Map[Vec2, (Long, Int)] =
   val visited = mutable.Map(Origin -> (0L, 0))
 
-  Queue.unfoldU((Origin, Computer(input), 0, 0L)): (location, computer, steps, _) =>
+  Queue.explore((Origin, Computer(input), 0, 0L)): (location, computer, steps, _) =>
     for
       (dir, input)    <- Vector(North -> 1, South -> 2, West -> 3, East -> 4)
       next             = location + dir

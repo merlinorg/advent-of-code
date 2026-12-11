@@ -23,7 +23,7 @@ def part1(input: String): Long =
   val grid                       = input.linesv
   val (start, finish, distances) = analyze(grid)
 
-  PriorityQueue.unfold((loc = start, steps = 0L))(using Priority.least(_.steps, _.loc)):
+  PriorityQueue.search((loc = start, steps = 0L))(using Priority.least(_.steps, _.loc)):
     case (loc, steps) =>
       Either.when(loc == finish)(steps):
         distances(loc).map(_.rmap(_.steps + steps))
@@ -32,7 +32,7 @@ def part2(input: String): Long =
   val grid                       = input.linesv
   val (start, finish, distances) = analyze(grid)
 
-  PriorityQueue.unfold((loc = 0 *: start, steps = 0L))(using Priority.least(_.steps, _.loc)):
+  PriorityQueue.search((loc = 0 *: start, steps = 0L))(using Priority.least(_.steps, _.loc)):
     case (level *: loc, steps) =>
       Either.when(loc == finish && level == 0)(steps):
         distances(loc)
@@ -65,7 +65,7 @@ def analyze(grid: Vector[String]): (Vec2, Vec2, Map[Vec2, Vector[(Vec2, Cost)]])
       .foreach: worm =>
         val outside = dot.x < 4 || dot.y < 4 || dot.x >= width - 4 || dot.y >= height - 4
         besties.update(worm, 1 -> (if outside then -1 else 1))
-    Queue.unfoldU(dot -> Set.empty[Vec2]): (loc, visited) =>
+    Queue.explore(dot -> Set.empty[Vec2]): (loc, visited) =>
       if dots(loc) && loc != dot && !besties.contains(loc) then besties.update(loc, visited.size -> 0)
       loc.neighbours
         .filterNot(visited)

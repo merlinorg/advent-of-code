@@ -25,10 +25,10 @@ def part2(input: String): Long =
   input.linesv.chunks.productMap: grid =>
     val shelterDistance              = grid.shelterDistances
     given Priority[(Set[Vec2], Int)] = Priority.least(_.maxMap(shelterDistance) + _, _._1)
-    PriorityQueue.unfold((grid.gridIndices('@'), 0)): (robots, steps) =>
+    PriorityQueue.search((grid.gridIndices('@'), 0)): (robots, steps) =>
       Either.when(robots.sumMap(shelterDistance) == 0)(steps.toLong):
         CardinalDirections.map: dir =>
-          (grid.move(robots, dir), steps + 1)
+          (robots.move(dir, grid), steps + 1)
 end part2
 
 extension (self: Vector[String])
@@ -38,6 +38,7 @@ extension (self: Vector[String])
       .foldLeft(Map.empty[Vec2, Int]): (acc, loc) =>
         acc ++ floodfillDist(loc, loc => CardinalDirections.map(_ + loc).filterNot(self.is(_, '#')))
 
-  def move(robots: Set[Vec2], dir: Vec2): Set[Vec2] =
-    robots.map: robot =>
-      if self.is(robot + dir, '#') then robot else robot + dir
+extension (self: Set[Vec2])
+  def move(dir: Vec2, grid: Vector[String]): Set[Vec2] =
+    self.map: robot =>
+      if grid.is(robot + dir, '#') then robot else robot + dir

@@ -26,7 +26,7 @@ def part1(input: String): Int =
         (next, dir, cnt, rem - 1, tot, map + (next -> cnt))
     .findMap: (loc, _, count, _, _, map) =>
       Option.when(count == n)(loc -> map)
-  PriorityQueue.unfold((loc, 0, n)): (loc, steps, cost) =>
+  PriorityQueue.search((loc, 0, n)): (loc, steps, cost) =>
     Either.when(loc == Origin)(steps):
       for
         n <- loc.neighbours

@@ -36,7 +36,7 @@ object BFS:
 
   def floodfillDist[A](start: A, neighbourF: A => Iterable[A]): Map[A, Int] =
     val distances = mutable.Map(start -> 0)
-    Queue.unfoldU(start -> 0): (current, dist) =>
+    Queue.explore(start -> 0): (current, dist) =>
       for
         neighbour <- neighbourF(current) if !distances.contains(neighbour)
         _          = distances.update(neighbour, dist + 1)

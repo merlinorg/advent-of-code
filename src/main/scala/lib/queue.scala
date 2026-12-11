@@ -16,7 +16,7 @@ object queue:
       override def next(): A        = self.dequeue()
 
   object Queue:
-    def unfoldOpt[A, B](a: A*)(f: A => Either[Iterable[A], B]): Option[B] =
+    def find[A, B](a: A*)(f: A => Either[Iterable[A], B]): Option[B] =
       val queue  = mutable.Queue(a*)
       var result = Option.empty[B]
       while queue.nonEmpty && result.isEmpty do
@@ -25,9 +25,9 @@ object queue:
           case Left(a)  => queue.enqueueAll(a)
       result
 
-    def unfold[A, B](a: A*)(f: A => Either[Iterable[A], B]): B = unfoldOpt(a*)(f).get
+    def search[A, B](a: A*)(f: A => Either[Iterable[A], B]): B = find(a*)(f).get
 
-    def unfoldU[A](a: A)(f: A => Iterable[A]): Unit =
+    def explore[A](a: A)(f: A => Iterable[A]): Unit =
       val queue = mutable.Queue(a)
       queue.obliterator.foreach: a =>
         queue.enqueueAll(f(a))
@@ -68,7 +68,7 @@ object queue:
   end Priority
 
   object PriorityQueue:
-    def unfold[A, B](a: A*)(using P: Priority[A])(f: A => Either[Iterable[A], B]): B =
+    def search[A, B](a: A*)(using P: Priority[A])(f: A => Either[Iterable[A], B]): B =
       val init                                    = a.map(a => (a, P.priority(a), 0))
       val queue                                   = mutable.PriorityQueue(init*)(using P.ordering.on(_._2))
       val visited                                 = mutable.Map.empty[P.Dedup, Int]
@@ -86,9 +86,9 @@ object queue:
             case Left(a)  => queue.enqueue(a.toSeq.map(a => (a, P.priority(a), steps + 1))*)
       end while
       result.get
-    end unfold
+    end search
 
-    def unfoldU[A: Ordering](a: IterableOnce[A])(f: A => Seq[A]): Unit =
+    def explore[A: Ordering](a: IterableOnce[A])(f: A => Seq[A]): Unit =
       val queue = mutable.PriorityQueue.from(a)
       queue.obliterator.foreach: a =>
         queue.enqueue(f(a)*)

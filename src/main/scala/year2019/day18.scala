@@ -29,7 +29,7 @@ private def solve(grid: Vector[String], origins: String): Long =
   val total = grid.gridChars.count(_.isLower)
   val dist  = distances(grid)
 
-  PriorityQueue.unfold((origins.toSet, Set.empty[Char], 0L, Set.empty[Char]))(using
+  PriorityQueue.search((origins.toSet, Set.empty[Char], 0L, Set.empty[Char]))(using
     Priority.most(x => (-x._3, x._2.size), _.take(2))
   ): (locs, keys, steps, visited) =>
     Either.when(keys.size == total)(steps):
@@ -49,7 +49,7 @@ private def distances(grid: Vector[String]): Map[Char, Vector[(Char, Int)]] =
       case (_, chr) => chr != '.' && chr != '#'
     .mapToMap: (loc, chr) =>
       val besties = mutable.Map.empty[Char, Int]
-      Queue.unfoldU(loc -> Set.empty[Vec2]): (loc, visited) =>
+      Queue.explore(loc -> Set.empty[Vec2]): (loc, visited) =>
         loc.neighbours
           .filterNot(visited)
           .filter: neighbour =>

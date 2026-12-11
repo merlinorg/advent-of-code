@@ -23,7 +23,7 @@ end part1
 
 def part2(input: String): Int =
   val (t, risk) = input.parse
-  PriorityQueue.unfold((0, Origin, Torch)): (minutes, pos, equipment) =>
+  PriorityQueue.search((0, Origin, Torch)): (minutes, pos, equipment) =>
     val moves  = pos.neighbours
       .filter: pos =>
         pos.x >= 0 && pos.y >= 0 && equipment != risk(pos)

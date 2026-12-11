@@ -24,7 +24,7 @@ def part1(input: String): Long =
   )
 
   // These searches are generally intractable 30^N, so we need to provide as much help as we can
-  Queue.unfold(initial): program =>
+  Queue.search(initial): program =>
     val output = Computer(input, program.mkString("", "\n", "\n").asciiLongs).unfoldIO.last()
     Either.when(output >= 128)(output):
       for
@@ -46,7 +46,7 @@ def part2(input: String): Long =
     "RUN",
   )
   // println:(Computer(input, initial.mkString("", "\n", "\n").asciiLongs).runIOs.map(_.toChar).mkString)
-  Queue.unfold(initial): program =>
+  Queue.search(initial): program =>
     val output = Computer(input, program.mkString("", "\n", "\n").asciiLongs).unfoldIO.last()
     Either.when(output >= 128)(output):
       for

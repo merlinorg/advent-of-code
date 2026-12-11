@@ -22,7 +22,7 @@ val actual: String = load("actual.txt")
 def part1(input: String): Long =
   input.parse.sumMap:
     case (lights, buttons, _) =>
-      Queue.unfold(lights -> 0L):
+      Queue.search(lights -> 0L):
         case (lights, presses) =>
           Either.when(lights.isEmpty)(presses):
             buttons.map: indices =>
@@ -37,7 +37,7 @@ def part2(input: String): Long =
   machines.zipWithIndex.par.sumMap:
     case ((_, buttons, joltage), i) =>
       println(s"... $i / ${machines.size}")
-      Queue.unfold((joltage, buttons, 0L)): (joltage, buttons, pushed) =>
+      Queue.search((joltage, buttons, 0L)): (joltage, buttons, pushed) =>
         Either.when(joltage.sum == 0)(pushed):
           joltage.zipWithIndex.crossProduct
             .collect:

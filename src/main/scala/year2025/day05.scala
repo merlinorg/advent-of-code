@@ -2,7 +2,6 @@ package org.merlin.aoc
 package year2025
 package day05
 
-import lib.collection.{*, given}
 import lib.impl.StringOps.*
 import lib.impl.TupleOps.*
 import lib.impl.VectorOps.*
@@ -25,11 +24,10 @@ def part1(input: String): Long =
   ingredients.count(fresh.contains)
 
 def part2(input: String): Long =
-  val (fresh, _) = input.parse
-  fresh.foldLeft(Set.empty[Interval])(_ union _).sumMap(_.range)
+  input.parse._1.size
 
 extension (self: String)
-  def parse: (Set[Interval], Vector[Long]) = self.linesv.bichunk.bimap(
-    _.flatMap(Interval.unapply).toSet,
+  def parse: (Diet, Vector[Long]) = self.linesv.bichunk.bimap(
+    _.flatMap(Interval.unapply).toDiet,
     _.map(_.toLong),
   )

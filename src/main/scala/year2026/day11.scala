@@ -24,26 +24,20 @@ def part1(input: String): Long =
 end part1
 
 def part2(input: String): Long =
-  val intervals = input.parse.foldRight(List((2026L, 2026L))): (op, intervals) =>
-    val inputs = intervals.flatMap: (min, max) =>
-      val ifFalse = op.cond.map:
-        case Cond(true, b)  => (min.max(b), max)
-        case Cond(false, b) => (min, max.min(b))
-      val input   = op match
-        case Add(a, _) => (min - a, max - a)
-        case Sub(a, _) => (a - max, a - min)
-      val ifTrue  = op.cond.fold(input):
-        case Cond(true, b)  => (input._1, input._2.min(b - 1L))
-        case Cond(false, b) => (input._1.max(b + 1L), input._2)
-      (ifFalse ?: List(ifTrue)).filter(_.range >= 1)
-
-    inputs.sorted.foldLeft(List.empty[Interval]):
-      case ((headMin, headMax) :: tail, (min, max)) if headMax >= min - 1 =>
-        (headMin, headMax.max(max)) :: tail
-      case (list, interval)                                               =>
-        interval :: list
-
-  intervals.sumMap(_.range)
+  input.parse
+    .foldRight(Diet((2026L, 2026L))): (op, diet) =>
+      diet.flatMap: (min, max) =>
+        val ifFalse = op.cond.map:
+          case Cond(true, b)  => (min.max(b), max)
+          case Cond(false, b) => (min, max.min(b))
+        val input   = op match
+          case Add(a, _) => (min - a, max - a)
+          case Sub(a, _) => (a - max, a - min)
+        val ifTrue  = op.cond.fold(input):
+          case Cond(true, b)  => (input.min, input.max.min(b - 1L))
+          case Cond(false, b) => (input.min.max(b + 1L), input.max)
+        ifFalse ?: List(ifTrue)
+    .size
 end part2
 
 extension (self: String)

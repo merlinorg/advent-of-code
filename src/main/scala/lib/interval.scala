@@ -1,29 +1,59 @@
 package org.merlin.aoc
 package lib
 
-import scala.annotation.tailrec
+import scala.collection.immutable.TreeMap
 
 object interval:
   type Interval = (Long, Long)
 
-  extension (self: Set[Interval])
-    @tailrec infix def union(interval: Interval): Set[Interval] =
-      self.find(_ intersects interval) match
-        case None        => self + interval
-        case Some(other) => (self - other) union (interval union other)
+  opaque type Diet = TreeMap[Long, Long]
 
-    def contains(a: Long): Boolean = self.exists(_.contains(a))
+  object Diet:
+    val empty: Diet                       = TreeMap.empty
+    def apply(intervals: Interval*): Diet = intervals.toDiet
+
+  extension (self: Diet)
+    def contains(a: Long): Boolean = self.maxBefore(a + 1).exists(_.max >= a)
+
+    def size: Long = self.iterator.sumMap(i => i.max - i.min + 1)
+
+    def +(interval: Interval): Diet = add(interval)
+
+    private def add(interval: Interval): Diet =
+      if interval.isEmpty then self
+      else
+        val start   = self.maxBefore(interval.min).filter(_.max >= interval.min - 1).fold(interval.min)(_.min)
+        val overlap = self.rangeFrom(start).rangeTo(interval.max + 1)
+        (self -- overlap.keys).updated(start, overlap.lastOption.fold(interval.max)(_.max max interval.max))
+
+    def -(interval: Interval): Diet =
+      val start   = self.maxBefore(interval.min).filter(_.max >= interval.min).fold(interval.min)(_.min)
+      val overlap = self.rangeFrom(start).rangeTo(interval.max)
+      if overlap.isEmpty || interval.isEmpty then self
+      else
+        val (first, last) = (overlap.head, overlap.last)
+        (self -- overlap.keys)
+          ++ Option.when(first.min < interval.min)(first.min -> (interval.min - 1))
+          ++ Option.when(last.max > interval.max)((interval.max + 1) -> last.max)
+
+    def flatMap(f: Interval => IterableOnce[Interval]): Diet =
+      self.iterator.flatMap(f).foldLeft(Diet.empty)(_.add(_))
+  end extension
+
+  extension (self: Iterable[Interval]) def toDiet: Diet = self.foldLeft(Diet.empty)(_.add(_))
 
   extension (self: Interval)
+    def min = self._1
+    def max = self._2
+
     infix def intersects(other: Interval): Boolean =
-      self._1 <= other._2 && self._2 >= other._1
+      min <= other.max && max >= other.min
 
-    infix def union(other: Interval): Interval =
-      (self._1 min other._1) -> (self._2 max other._2)
+    def contains(a: Long): Boolean = a >= min && a <= max
 
-    def contains(a: Long): Boolean = a >= self._1 && a <= self._2
+    def range: Long = (max - min + 1) max 0
 
-    def range: Long = self._2 - self._1 + 1
+    def isEmpty: Boolean = min > max
   end extension
 
   object Interval:

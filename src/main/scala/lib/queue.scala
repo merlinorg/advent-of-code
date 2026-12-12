@@ -88,9 +88,9 @@ object queue:
       result.get
     end search
 
-    def explore[A: Ordering](a: IterableOnce[A])(f: A => Seq[A]): Unit =
+    def explore[A: Ordering](a: A*)(f: A => Iterable[A]): Unit =
       val queue = mutable.PriorityQueue.from(a)
       queue.obliterator.foreach: a =>
-        queue.enqueue(f(a)*)
+        queue ++= f(a)
   end PriorityQueue
 end queue

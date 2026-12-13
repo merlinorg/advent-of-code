@@ -47,16 +47,19 @@ object queue:
   private def noDedup[A](a: A): None.type = None
 
   object Priority:
+    /** A [[Priority]] whose `Order` and `Dedup` types are statically known. */
+    type Aux[A, B, C] = Priority[A] { type Order = B; type Dedup = C }
+
     /** Prefer higher numbers. */
-    def most[A, B: Ordering, C](priority: A => B, dedup: A => C): Priority[A] =
+    def most[A, B: Ordering, C](priority: A => B, dedup: A => C): Aux[A, B, C] =
       new Impl(priority, a => Some(dedup(a)))
-    def most[A, B: Ordering](priority: A => B): Priority[A]                   =
+    def most[A, B: Ordering](priority: A => B): Aux[A, B, Nothing]             =
       new Impl(priority, noDedup)
 
     /** Prefer lower numbers. */
-    def least[A, B: Ordering, C](priority: A => B, dedup: A => C): Priority[A] =
+    def least[A, B: Ordering, C](priority: A => B, dedup: A => C): Aux[A, B, C] =
       new Impl(priority, a => Some(dedup(a)))(using Ordering[B].reverse)
-    def least[A, B: Ordering](f: A => B): Priority[A]                          =
+    def least[A, B: Ordering](f: A => B): Aux[A, B, Nothing]                    =
       new Impl(f, noDedup)(using Ordering[B].reverse)
 
     private class Impl[A, B, C](f: A => B, g: A => Option[C])(using ord: Ordering[B]) extends Priority[A]:
@@ -69,28 +72,33 @@ object queue:
 
   object PriorityQueue:
     def search[A, B](a: A*)(using P: Priority[A])(f: A => Either[Iterable[A], B]): B =
-      val init                                    = a.map(a => (a, P.priority(a), 0))
-      val queue                                   = mutable.PriorityQueue(init*)(using P.ordering.on(_._2))
-      val visited                                 = mutable.Map.empty[P.Dedup, Int]
-      def accept(d: P.Dedup, steps: Int): Boolean =
-        if visited.get(d).exists(_ <= steps) then false
+      impl(a, f)._1.get
+
+    // Explore the space, returning all visited locations and their priority
+    def explore[A](a: A*)(using P: Priority[A])(f: A => Iterable[A]): Map[P.Dedup, P.Order] =
+      impl(a, a => Left(f(a)))._2
+
+    private def impl[A, B](a: Seq[A], f: A => Either[Iterable[A], B])(using
+      P: Priority[A]
+    ): (Option[B], Map[P.Dedup, P.Order]) =
+      val init                                           = a.map(a => (a, P.priority(a)))
+      val queue                                          = mutable.PriorityQueue(init*)(using P.ordering.on(_._2))
+      val visited                                        = mutable.Map.empty[P.Dedup, P.Order]
+      def accept(d: P.Dedup, priority: P.Order): Boolean =
+        if visited.get(d).exists(p => P.ordering.gteq(p, priority)) then false
         else
-          visited.update(d, steps)
+          visited.update(d, priority)
           true
-      var result                                  = Option.empty[B]
+      var result                                         = Option.empty[B]
       while queue.nonEmpty && result.isEmpty do
-        val (a, _, steps) = queue.dequeue()
-        if P.dedup(a).forall(accept(_, steps)) then
+        val (a, priority) = queue.dequeue()
+        if P.dedup(a).forall(accept(_, priority)) then
           f(a) match
             case Right(b) => result = Some(b)
-            case Left(a)  => queue.enqueue(a.toSeq.map(a => (a, P.priority(a), steps + 1))*)
+            case Left(a)  => queue.enqueue(a.toSeq.map(a => (a, P.priority(a)))*)
       end while
-      result.get
-    end search
+      (result, visited.toMap)
+    end impl
 
-    def explore[A: Ordering](a: IterableOnce[A])(f: A => Seq[A]): Unit =
-      val queue = mutable.PriorityQueue.from(a)
-      queue.obliterator.foreach: a =>
-        queue.enqueue(f(a)*)
   end PriorityQueue
 end queue

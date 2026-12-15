@@ -2,6 +2,7 @@ package org.merlin.aoc
 package year2026.day11
 
 import lib.{*, given}
+import Cond.*
 import Op.*
 import lib.interval.*
 
@@ -28,14 +29,14 @@ def part2(input: String): Long =
     .foldRight(Diet((2026L, 2026L))): (op, diet) =>
       diet.flatMap: (min, max) =>
         val ifFalse = op.cond.map:
-          case Cond(true, b)  => (min.max(b), max)
-          case Cond(false, b) => (min, max.min(b))
+          case Lt(b) => (min.max(b), max)
+          case Gt(b) => (min, max.min(b))
         val input   = op match
           case Add(a, _) => (min - a, max - a)
           case Sub(a, _) => (a - max, a - min)
         val ifTrue  = op.cond.fold(input):
-          case Cond(true, b)  => (input.min, input.max.min(b - 1L))
-          case Cond(false, b) => (input.min.max(b + 1L), input.max)
+          case Lt(b) => (input.min, input.max.min(b - 1L))
+          case Gt(b) => (input.min.max(b + 1L), input.max)
         ifFalse ?: List(ifTrue)
     .size
 end part2
@@ -43,15 +44,25 @@ end part2
 extension (self: String)
   def parse: Vector[Op] =
     self.linesv.collect:
-      case s"acc = acc + ${L(a)}"                        => Add(a, None)
-      case s"acc = acc + ${L(a)} if acc ${C(c)} ${L(b)}" => Add(a, Some(Cond(c == '<', b)))
-      case s"acc = ${L(a)} - acc"                        => Sub(a, None)
-      case s"acc = ${L(a)} - acc if acc ${C(c)} ${L(b)}" => Sub(a, Some(Cond(c == '<', b)))
+      case s"acc = acc + ${L(a)}"            => Add(a, None)
+      case s"acc = acc + ${L(a)} ${Cond(c)}" => Add(a, Some(c))
+      case s"acc = ${L(a)} - acc"            => Sub(a, None)
+      case s"acc = ${L(a)} - acc ${Cond(c)}" => Sub(a, Some(c))
 
 enum Op:
   def cond: Option[Cond]
   case Add(a: Long, cond: Option[Cond])
   case Sub(a: Long, cond: Option[Cond])
 
-case class Cond(lt: Boolean, b: Long):
-  def accept(acc: Long): Boolean = if lt then acc < b else acc > b
+enum Cond:
+  case Lt(b: Long)
+  case Gt(b: Long)
+
+  def accept(acc: Long): Boolean = this match
+    case Lt(b) => acc < b
+    case Gt(b) => acc > b
+
+object Cond:
+  def unapply(s: String): Option[Cond] = PartialFunction.condOpt(s):
+    case s"if acc < ${L(b)}" => Lt(b)
+    case s"if acc > ${L(b)}" => Gt(b)
